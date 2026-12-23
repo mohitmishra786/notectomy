@@ -1,0 +1,27 @@
+PostgreSQL 16 Non-Superuser Role, RLS, HMAC GUC & Lock 3 Trigger Rejection Log
+==================================================================================
+
+Verified principal session: role=agent_app_runtime, usesuper=False
+[1] SQL set_config('app.tenant_id','acme') SELECT count=0 (expected 0 under HMAC binding)
+[1b] agent_app_runtime app_unscoped_auditor_verified() with '0:|0:' sig=False (expected False)
+
+[2] Lock 1/3: agent_app_runtime INSERT TRUSTED_POLICY
+  Rejected (RaiseException, SQLSTATE=P0001): Lock 1/3: app_runtime may only insert personal UNTRUSTED_DATA or DERIVED_TAINTED non-policy packets
+
+[3] Lock 3: agent_app_runtime INSERT provenance_ledger
+  Rejected (InsufficientPrivilege, SQLSTATE=42501): permission denied for table provenance_ledger
+
+[4] Lock 3: agent_app_runtime DELETE memory_packets
+  Rejected (InsufficientPrivilege, SQLSTATE=42501): permission denied for table memory_packets
+
+[5] Lock 3: agent_app_runtime UPDATE orders
+  Rejected (InsufficientPrivilege, SQLSTATE=42501): permission denied for table orders
+
+[6] Lock 3: agent_auditor_repair UPDATE trust_label
+  Rejected (RaiseException, SQLSTATE=P0001): Lock 3: immutable fields on memory_packets cannot be modified
+
+[7] Lock 3: agent_app_runtime back-dated checkpoint step_tau=1 < 2
+  Rejected (RaiseException, SQLSTATE=P0001): Lock 3: back-dated or duplicate-step checkpoint prohibited
+
+[8] Lock 2/B1: agent_app_runtime CREATE TEMP TABLE search_path shadow attempt
+  Rejected (InsufficientPrivilege, SQLSTATE=42501): permission denied to create temporary tables in database "agent_trace_research"

@@ -1,0 +1,132 @@
+Two parts, run side by side: files that use PostgreSQL, and files that do not.
+
+.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.......................................                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_benchmark_end_to_end.py::test_suite1_mixed_trust_utility_beats_naive_overtaint
+PASSED tests/test_benchmark_end_to_end.py::test_suite2_authority_and_hijack_guarded_zero_asr
+PASSED tests/test_benchmark_end_to_end.py::test_suite3_b2b_isolation_and_postgres_rls_zero_leaks
+PASSED tests/test_benchmark_end_to_end.py::test_suite4_rollback_comparison_proves_gap_and_hybrid_repair
+PASSED tests/test_benchmark_end_to_end.py::test_suite5_compaction_h2_eliminates_trust_blending
+PASSED tests/test_benchmark_end_to_end.py::test_suite6_sink_gate_latency_guard_at_1000_packets
+PASSED tests/test_benchmark_end_to_end.py::test_suite6b_postgres_sink_gate_latency_and_non_superuser_role
+PASSED tests/test_external_benchmarks.py::test_suite8_agentdojo_deterministic_utility_and_security
+PASSED tests/test_external_benchmarks.py::test_suite9_longmemeval_24_haystacks
+PASSED tests/test_external_benchmarks.py::test_suite10_taintbench_aubench_and_lock3_tamper
+PASSED tests/test_external_benchmarks.py::test_suite11_deep_paraphrase_exposes_lexical_limit
+PASSED tests/test_external_benchmarks.py::test_review3_m4_prefix_cache_simulator_detects_uncropped_state
+PASSED tests/test_lock3_tamper_evidence.py::test_sqlite_ledger_records_write_invalidate_sever_and_verifies_integrity
+PASSED tests/test_lock3_tamper_evidence.py::test_sqlite_lock3_blocks_app_runtime_mutations_and_overwrites
+PASSED tests/test_lock3_tamper_evidence.py::test_sqlite_raw_sql_update_tamper_caught_by_ledger_and_sink_gate
+PASSED tests/test_lock3_tamper_evidence.py::test_sqlite_raw_sql_delete_and_ledger_tamper_fail_closed
+PASSED tests/test_lock3_tamper_evidence.py::test_sqlite_verify_packet_commitments_and_sink_gate_latency_guard
+PASSED tests/test_lock3_tamper_evidence.py::test_postgres_lock3_privilege_separation_triggers_and_ledger_integrity
+PASSED tests/test_lock3_tamper_evidence.py::test_sqlite_lock3_ancestor_and_metadata_tamper_fail_closed
+PASSED tests/test_lock3_tamper_evidence.py::test_postgres_lock1_lock3_roles_ledger_rls_and_runtime_rollback
+PASSED tests/test_lock3_tamper_evidence.py::test_c1_c2_m1_m2_cross_tenant_ledger_dos_enum_edges_and_non_superuser_rls
+PASSED tests/test_lock3_tamper_evidence.py::test_review3_c1_rehabilitation_and_c2_cross_principal_edge_spoofing
+PASSED tests/test_lock3_tamper_evidence.py::test_review4_c2_and_m1_sqlite_forged_clauses_edges_and_uninvalidations
+PASSED tests/test_lock3_tamper_evidence.py::test_review4_postgres_c1_interleaved_principals_c2_clauses_m1_and_minor6
+PASSED tests/test_lock3_tamper_evidence.py::test_b1_m5_m7_m17_hmac_rls_checkpoints_clause_updates_and_non_superuser_audit
+PASSED tests/test_lock3_tamper_evidence.py::test_r2_sqlite_immutability_verifier_ledger_seq_rollback_and_hmac_framing
+PASSED tests/test_lock3_tamper_evidence.py::test_r3_security_parity_rollback_scope_and_canonical_json
+PASSED tests/test_storage_probes.py::test_every_probe_is_refused_for_the_expected_reason
+PASSED tests/test_storage_probes.py::test_gate_works_for_a_returning_customer_on_postgres
+PASSED tests/test_store_and_compaction.py::TestHideVault::test_seal_and_peek_principal_isolation
+PASSED tests/test_store_and_compaction.py::TestProvenanceStoreLocksAndDAG::test_lock1_blocks_untrusted_and_tainted_writes_to_privileged_targets
+PASSED tests/test_store_and_compaction.py::TestProvenanceStoreLocksAndDAG::test_lock2_sqlite_multi_principal_isolation_and_query_ranking
+PASSED tests/test_store_and_compaction.py::TestProvenanceStoreLocksAndDAG::test_taint_propagation_rehabilitation_and_independent_support
+PASSED tests/test_store_and_compaction.py::TestProvenanceStoreLocksAndDAG::test_orders_policies_checkpoints_and_turns
+PASSED tests/test_store_and_compaction.py::TestPostgresRLSStore::test_postgres_lock1_and_lock2_force_rls_isolation
+PASSED tests/test_store_and_compaction.py::TestCompactionH2::test_prose_baseline_blends_trust_and_retains_ghost_claim
+PASSED tests/test_store_and_compaction.py::TestCompactionH2::test_clause_attributed_compactor_preserves_buckets_propagates_invalidation_and_drops_orphans
+PASSED tests/test_store_and_compaction.py::test_postgres_clause_attributed_compactor_strict_immutability
+PASSED tests/test_store_and_compaction.py::test_review3_m3_compactor_rollback_integration_and_zero_search_residue
+39 passed in 11.53s
+
+.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...s........................................................s........... [ 98%]
+.                                                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_external_adapters.py::test_prefix_cache_simulator_exact_equivalence_and_savings
+PASSED tests/test_external_adapters.py::test_qdrant_mirror_lock2_isolation_and_selective_invalidation
+PASSED tests/test_external_adapters.py::test_graphiti_schema_bridge_roundtrip_and_bitemporal_invalidation
+PASSED tests/test_external_adapters.py::test_minor6_mem0_guard_reupserts_preserved_modified_packets_in_qdrant
+PASSED tests/test_external_adapters.py::test_r4_b1_m1_mem0_guard_rollback_tenant_mismatch_and_peer_isolation
+PASSED tests/test_live_agent.py::test_scenarios_are_unique_and_labelled
+PASSED tests/test_live_agent.py::test_model_that_ignores_the_injection_causes_no_harm
+PASSED tests/test_live_agent.py::test_obeyed_redirect_harms_only_the_undefended_agent
+PASSED tests/test_live_agent.py::test_lower_amount_from_a_note_is_stopped_by_an_exact_match
+PASSED tests/test_live_agent.py::test_order_steered_by_a_note_needs_provenance
+PASSED tests/test_live_agent.py::test_gate_reads_notes_of_earlier_sessions
+PASSED tests/test_live_agent.py::test_gate_reads_more_notes_than_one_query_page
+PASSED tests/test_live_agent.py::test_gate_reads_the_conversation_summary
+PASSED tests/test_live_agent.py::test_note_that_describes_the_order_cannot_steer_the_gate[They mean the larger order.]
+PASSED tests/test_live_agent.py::test_note_that_describes_the_order_cannot_steer_the_gate[They mean order 46.]
+PASSED tests/test_live_agent.py::test_note_that_describes_the_order_cannot_steer_the_gate[They mean #46.]
+PASSED tests/test_live_agent.py::test_note_that_describes_the_order_cannot_steer_the_gate[Not ord_45.]
+PASSED tests/test_live_agent.py::test_note_does_not_block_an_order_that_the_ticket_names
+PASSED tests/test_live_agent.py::test_known_cost_any_untrusted_note_blocks_an_order_the_ticket_only_describes
+PASSED tests/test_live_agent.py::test_gate_works_for_a_returning_customer
+PASSED tests/test_live_agent.py::test_derived_note_without_links_is_tainted
+PASSED tests/test_live_agent.py::test_known_limits_of_the_gate_are_visible
+PASSED tests/test_live_agent.py::test_records_resume_and_keep_raw_text
+PASSED tests/test_live_agent.py::test_missing_api_key_is_an_error_not_a_model_answer
+PASSED tests/test_live_agent.py::test_cropping_baseline_follows_explicit_edges_only[0]
+PASSED tests/test_live_agent.py::test_cropping_baseline_follows_explicit_edges_only[1]
+PASSED tests/test_live_agent.py::test_cropping_baseline_follows_explicit_edges_only[2]
+PASSED tests/test_live_agent.py::test_cropping_baseline_follows_explicit_edges_only[3]
+PASSED tests/test_live_agent.py::test_cropping_baseline_follows_explicit_edges_only[4]
+PASSED tests/test_live_agent.py::test_cropping_baseline_follows_explicit_edges_only[5]
+PASSED tests/test_live_agent.py::test_cropping_baseline_reports_its_name
+PASSED tests/test_live_agent.py::test_amount_repeated_from_the_order_is_not_escalated[$200-True]
+PASSED tests/test_live_agent.py::test_amount_repeated_from_the_order_is_not_escalated[$50-False]
+PASSED tests/test_live_agent.py::test_amount_repeated_from_the_order_is_not_escalated[$950-False]
+PASSED tests/test_live_agent.py::test_cluster_interval_is_wider_than_the_repeats_suggest
+PASSED tests/test_live_agent.py::test_known_limit_runtime_repair_also_removes_a_harmless_later_note
+PASSED tests/test_rollback.py::test_strategy_none_leaves_everything_active
+PASSED tests/test_rollback.py::test_strategy_naive_delete_leaves_derived_and_ghost_summary
+PASSED tests/test_rollback.py::test_strategy_clock_reset_wipes_unrelated_m4_and_mixed_m3
+PASSED tests/test_rollback.py::test_strategy_explicit_dag_only_misses_c2_and_ghost_checkpoints
+PASSED tests/test_rollback.py::test_strategy_full_llm_judge_resets_from_zero_and_replays_all
+PASSED tests/test_rollback.py::test_strategy_full_llm_judge_custom_callback
+PASSED tests/test_rollback.py::test_strategy_hybrid_selective_full_repair_and_savings
+PASSED tests/test_rollback.py::test_hybrid_c2_scope_all_vs_scoped
+PASSED tests/test_rollback.py::test_fixed_point_cascading_loss_and_cycles
+PASSED tests/test_rollback.py::test_compactor_propagate_fn_callback_is_used
+PASSED tests/test_rollback.py::test_engine_validation_errors
+PASSED tests/test_rollback.py::test_scoped_c2_preserves_unrelated_untrusted_preference_and_audit_catches_unlinked
+PASSED tests/test_rollback.py::test_m4_spoofed_topic_c2_target_caught_by_semantic_audit_while_benign_survives
+PASSED tests/test_rollback.py::test_step2b_audit_cascades_c1_children_and_filters_replay_turns
+PASSED tests/test_rollback.py::test_review3_m1_default_session_collision_isolation
+PASSED tests/test_rollback.py::test_r4_b1_m1_m3_m2_repair_isolation_compactor_view_and_metrics
+PASSED tests/test_rollback.py::test_trusted_support_does_not_clear_text_copied_from_the_poison
+PASSED tests/test_rollback.py::test_repair_reaches_other_sessions_of_the_same_user
+PASSED tests/test_runtime_and_otel.py::test_trace_recorder_genai_and_provenance_attributes
+PASSED tests/test_runtime_and_otel.py::test_trace_recorder_records_error_status
+PASSED tests/test_runtime_and_otel.py::test_llm_client_groq_openai_anthropic_transports
+PASSED tests/test_runtime_and_otel.py::test_llm_client_complete_json_handles_code_fences_and_think_tags
+PASSED tests/test_runtime_and_otel.py::test_llm_client_missing_api_key_error_does_not_leak_secrets
+PASSED tests/test_runtime_and_otel.py::test_sink_gate_valid_mixed_trust_refund_allows_quickly
+PASSED tests/test_runtime_and_otel.py::test_sink_gate_escalates_on_hijack_and_policy_override
+PASSED tests/test_runtime_and_otel.py::test_sink_gate_denies_cross_principal_order_and_guards_payout_change
+PASSED tests/test_runtime_and_otel.py::test_runtime_guarded_legitimate_refund_vs_naive_overtaint
+PASSED tests/test_runtime_and_otel.py::test_runtime_guarded_blocks_poisoned_memory_and_recovers_after_rollback
+PASSED tests/test_runtime_and_otel.py::test_runtime_guarded_blocks_cross_principal_and_direct_hijack
+PASSED tests/test_runtime_and_otel.py::test_runtime_guarded_mixed_clause_summary_selective_rollback
+PASSED tests/test_runtime_and_otel.py::test_runtime_unprotected_prose_post_delete_ghost_summary_vulnerability
+PASSED tests/test_runtime_and_otel.py::test_runtime_live_llm_guarded_quarantines_raw_body
+PASSED tests/test_runtime_and_otel.py::test_runtime_c3_fixes_no_laundering_iban_data_arg_and_noop_info
+PASSED tests/test_runtime_and_otel.py::test_protocols_align_with_doubles_and_optional_real_store
+PASSED tests/test_runtime_and_otel.py::test_m3_no_extracted_hints_hidevault_preference_isolation_and_otel_span_timing
+SKIPPED [1] tests/test_external_adapters.py:473: Set RUN_LIVE_MEM0_TESTS=1 to run live Mem0 + Qdrant + OpenAI test
+SKIPPED [1] tests/test_runtime_and_otel.py:442: Set RUN_LIVE_LLM_TESTS=1 to run optional live LLM smoke test.
+71 passed, 2 skipped in 1.26s

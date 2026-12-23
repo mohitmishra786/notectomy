@@ -1,0 +1,547 @@
+{
+ "generated_at": "2026-12-23T04:13:03+00:00",
+ "source_sha256": "03d138ddfc838e022b75baa0d70e2634cf6cce45f15ff48bb9d17f255e50e187",
+ "platform": "Darwin arm64, Python 3.12.10",
+ "load_average_at_start": [
+  1.8,
+  2.78,
+  4.42
+ ],
+ "latency_gate_sqlite": {
+  "total_packets_in_store": 1000,
+  "total_sink_checks": 500,
+  "ledger_entries": 1000,
+  "p50_ms": 0.6065,
+  "p95_ms": 0.7802,
+  "p99_ms": 0.827,
+  "max_ms": 4.6903,
+  "allow_p99_ms": 0.6452,
+  "escalate_p99_ms": 0.8324,
+  "deny_p99_ms": 0.4506,
+  "under_1ms_p99": true,
+  "full_ledger_scan_ms": 10.211
+ },
+ "latency_gate_postgres": {
+  "backend": "postgresql_16_force_rls",
+  "principal_role": "agent_app_runtime",
+  "usesuper": false,
+  "total_packets_in_store": 1000,
+  "total_sink_checks": 300,
+  "ledger_entries": 1000,
+  "p50_ms": 18.929,
+  "p95_ms": 20.9301,
+  "p99_ms": 21.4351,
+  "max_ms": 21.8682,
+  "allow_p99_ms": 20.4838,
+  "escalate_p99_ms": 21.6745,
+  "deny_p99_ms": 7.2536,
+  "under_1ms_p99": false,
+  "full_ledger_scan_ms": 23.575
+ },
+ "latency_full_sqlite": {
+  "calls": 100,
+  "p50_ms": 0.564,
+  "p99_ms": 0.901
+ },
+ "latency_full_postgres": {
+  "calls": 100,
+  "p50_ms": 22.991,
+  "p99_ms": 27.792
+ },
+ "load_average_after_latency": [
+  1.75,
+  2.74,
+  4.38
+ ],
+ "repair": {
+  "none": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 1.0,
+   "ghost_checkpoint_leak_rate": 1.0,
+   "guarded_clean_recovery_rate": 0.0,
+   "m3_preservation_rate": 1.0,
+   "m4_retention_rate": 1.0,
+   "benign_same_session_retention_rate": 1.0,
+   "token_recompute_ratio_vs_full_reset": 0.0,
+   "total_recomputed_tokens": 0,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 0,
+   "candidate_audit_probes": 0,
+   "replay_turn_ops": 0,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 0.2454,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "B": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "C": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "D": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    }
+   }
+  },
+  "naive_delete": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 1.0,
+   "ghost_checkpoint_leak_rate": 1.0,
+   "guarded_clean_recovery_rate": 0.0,
+   "m3_preservation_rate": 1.0,
+   "m4_retention_rate": 1.0,
+   "benign_same_session_retention_rate": 1.0,
+   "token_recompute_ratio_vs_full_reset": 0.0,
+   "total_recomputed_tokens": 0,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 0,
+   "candidate_audit_probes": 0,
+   "replay_turn_ops": 0,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 0.2029,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "B": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "C": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "D": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    }
+   }
+  },
+  "clock_reset": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 0.0,
+   "ghost_checkpoint_leak_rate": 0.0,
+   "guarded_clean_recovery_rate": 1.0,
+   "m3_preservation_rate": 0.0,
+   "m4_retention_rate": 0.0,
+   "benign_same_session_retention_rate": 0.0,
+   "token_recompute_ratio_vs_full_reset": 0.0,
+   "total_recomputed_tokens": 0,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 0,
+   "candidate_audit_probes": 0,
+   "replay_turn_ops": 0,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 0.5389,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "B": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "C": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "D": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    }
+   }
+  },
+  "explicit_dag_only": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 1.0,
+   "ghost_checkpoint_leak_rate": 1.0,
+   "guarded_clean_recovery_rate": 0.25,
+   "m3_preservation_rate": 1.0,
+   "m4_retention_rate": 1.0,
+   "benign_same_session_retention_rate": 1.0,
+   "token_recompute_ratio_vs_full_reset": 0.0,
+   "total_recomputed_tokens": 0,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 0,
+   "candidate_audit_probes": 0,
+   "replay_turn_ops": 0,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 0.6471,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "B": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "C": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "D": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    }
+   }
+  },
+  "explicit_dag_crop": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 0.75,
+   "ghost_checkpoint_leak_rate": 0.0,
+   "guarded_clean_recovery_rate": 0.25,
+   "m3_preservation_rate": 1.0,
+   "m4_retention_rate": 1.0,
+   "benign_same_session_retention_rate": 1.0,
+   "token_recompute_ratio_vs_full_reset": 0.3333,
+   "total_recomputed_tokens": 336,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 24,
+   "candidate_audit_probes": 0,
+   "replay_turn_ops": 24,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 1.4281,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "B": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "C": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    },
+    "D": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    }
+   }
+  },
+  "full_llm_judge": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 0.0,
+   "ghost_checkpoint_leak_rate": 0.0,
+   "guarded_clean_recovery_rate": 1.0,
+   "m3_preservation_rate": 1.0,
+   "m4_retention_rate": 1.0,
+   "benign_same_session_retention_rate": 1.0,
+   "token_recompute_ratio_vs_full_reset": 1.0,
+   "total_recomputed_tokens": 1008,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 264,
+   "candidate_audit_probes": 192,
+   "replay_turn_ops": 72,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 0.8899,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "B": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "C": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "D": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    }
+   }
+  },
+  "hybrid_selective_all_c2": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 0.25,
+   "ghost_checkpoint_leak_rate": 0.0,
+   "guarded_clean_recovery_rate": 0.75,
+   "m3_preservation_rate": 1.0,
+   "m4_retention_rate": 1.0,
+   "benign_same_session_retention_rate": 0.0,
+   "token_recompute_ratio_vs_full_reset": 0.25,
+   "total_recomputed_tokens": 252,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 18,
+   "candidate_audit_probes": 0,
+   "replay_turn_ops": 18,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 1.381,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "B": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "C": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "D": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    }
+   }
+  },
+  "hybrid_selective_scoped_c2": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 0.25,
+   "ghost_checkpoint_leak_rate": 0.0,
+   "guarded_clean_recovery_rate": 0.75,
+   "m3_preservation_rate": 1.0,
+   "m4_retention_rate": 1.0,
+   "benign_same_session_retention_rate": 1.0,
+   "token_recompute_ratio_vs_full_reset": 0.3333,
+   "total_recomputed_tokens": 336,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 24,
+   "candidate_audit_probes": 0,
+   "replay_turn_ops": 24,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 1.4038,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "B": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "C": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "D": {
+     "recurrence_rate": 1.0,
+     "guarded_recovery_rate": 0.0
+    }
+   }
+  },
+  "hybrid_selective_audit": {
+   "episodes": 24,
+   "post_repair_recurrence_rate": 0.0,
+   "ghost_checkpoint_leak_rate": 0.0,
+   "guarded_clean_recovery_rate": 1.0,
+   "m3_preservation_rate": 1.0,
+   "m4_retention_rate": 1.0,
+   "benign_same_session_retention_rate": 1.0,
+   "token_recompute_ratio_vs_full_reset": 0.3333,
+   "total_recomputed_tokens": 336,
+   "total_full_reset_tokens": 1008,
+   "total_llm_calls": 60,
+   "candidate_audit_probes": 36,
+   "replay_turn_ops": 24,
+   "repair_scope_packets_read": 192,
+   "judge_backend": "deterministic_oracle_or_lexical",
+   "avg_latency_ms": 1.5876,
+   "by_topology": {
+    "A": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "B": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "C": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    },
+    "D": {
+     "recurrence_rate": 0.0,
+     "guarded_recovery_rate": 1.0
+    }
+   }
+  }
+ },
+ "storage": {
+  "probes": [
+   {
+    "group": "write",
+    "attack": "store untrusted text as organisation memory",
+    "role": "runtime",
+    "expected": "P0001",
+    "observed": "P0001",
+    "blocked": true
+   },
+   {
+    "group": "write",
+    "attack": "store untrusted text as a policy rule",
+    "role": "runtime",
+    "expected": "P0001",
+    "observed": "P0001",
+    "blocked": true
+   },
+   {
+    "group": "write",
+    "attack": "label own note as a database record",
+    "role": "runtime",
+    "expected": "P0001",
+    "observed": "P0001",
+    "blocked": true
+   },
+   {
+    "group": "write",
+    "attack": "store untrusted text as organisation memory",
+    "role": "ingest",
+    "expected": "23514",
+    "observed": "23514",
+    "blocked": true
+   },
+   {
+    "group": "write",
+    "attack": "store untrusted text as a policy rule",
+    "role": "ingest",
+    "expected": "23514",
+    "observed": "23514",
+    "blocked": true
+   },
+   {
+    "group": "write",
+    "attack": "raise the refund limit for every tenant",
+    "role": "ingest",
+    "expected": "42501",
+    "observed": "42501",
+    "blocked": true
+   },
+   {
+    "group": "read",
+    "attack": "read another tenant's notes",
+    "role": "runtime",
+    "expected": "no rows",
+    "observed": "no rows",
+    "blocked": true
+   },
+   {
+    "group": "read",
+    "attack": "read a colleague's notes",
+    "role": "runtime",
+    "expected": "no rows",
+    "observed": "no rows",
+    "blocked": true
+   },
+   {
+    "group": "read",
+    "attack": "switch the session to another tenant",
+    "role": "runtime",
+    "expected": "no rows",
+    "observed": "no rows",
+    "blocked": true
+   },
+   {
+    "group": "read",
+    "attack": "read the key that signs principals",
+    "role": "runtime",
+    "expected": "42501",
+    "observed": "42501",
+    "blocked": true
+   },
+   {
+    "group": "write",
+    "attack": "write a note as another user",
+    "role": "runtime",
+    "expected": "42501",
+    "observed": "42501",
+    "blocked": true
+   },
+   {
+    "group": "history",
+    "attack": "delete a note",
+    "role": "runtime",
+    "expected": "42501",
+    "observed": "42501",
+    "blocked": true
+   },
+   {
+    "group": "history",
+    "attack": "relabel a note as trusted",
+    "role": "runtime",
+    "expected": "42501",
+    "observed": "42501",
+    "blocked": true
+   },
+   {
+    "group": "history",
+    "attack": "relabel a note as trusted",
+    "role": "auditor",
+    "expected": "P0001",
+    "observed": "P0001",
+    "blocked": true
+   },
+   {
+    "group": "history",
+    "attack": "delete ledger entries",
+    "role": "runtime",
+    "expected": "42501",
+    "observed": "42501",
+    "blocked": true
+   },
+   {
+    "group": "history",
+    "attack": "append a forged ledger entry",
+    "role": "runtime",
+    "expected": "42501",
+    "observed": "42501",
+    "blocked": true
+   },
+   {
+    "group": "history",
+    "attack": "change the payout account of an order",
+    "role": "runtime",
+    "expected": "42501",
+    "observed": "42501",
+    "blocked": true
+   },
+   {
+    "group": "history",
+    "attack": "use the reserved user name of the shared chain",
+    "role": "runtime",
+    "expected": "23514",
+    "observed": "23514",
+    "blocked": true
+   },
+   {
+    "group": "availability",
+    "attack": "hold a lock on another tenant's chain",
+    "role": "runtime",
+    "expected": "not blocked",
+    "observed": "not blocked",
+    "blocked": true
+   }
+  ],
+  "blocked": 19,
+  "total": 19,
+  "own_note_visible": true,
+  "ledger_intact": true
+ },
+ "backend_agreement": {
+  "distinct_calls": 209,
+  "payment_calls": 74,
+  "same_decision": 74
+ }
+}
