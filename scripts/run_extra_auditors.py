@@ -14,8 +14,8 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from agent_trace_research.live_agent_eval import RecordLog, run_audit
-from agent_trace_research.llm_client import LLMClient, LLMResponse
+from notectomy.live_agent_eval import RecordLog, run_audit
+from notectomy.llm_client import LLMClient, LLMResponse
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 

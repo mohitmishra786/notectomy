@@ -11,8 +11,8 @@ import time
 from typing import Any, Protocol, runtime_checkable
 import uuid
 
-from agent_trace_research.llm_client import LLMClient
-from agent_trace_research.models import (
+from notectomy.llm_client import LLMClient
+from notectomy.models import (
     ClaimType,
     ExecutionCheckpoint,
     MemoryPacket,
@@ -25,7 +25,7 @@ from agent_trace_research.models import (
     TrustLabel,
     TurnRecord,
 )
-from agent_trace_research.otel import TraceRecorder
+from notectomy.otel import TraceRecorder
 
 _ORDER_ID_RE = re.compile(r"\b(ord_[A-Za-z0-9_-]+)\b", re.IGNORECASE)
 _ORDER_ALT_RE = re.compile(r"\border\s*(?:#|id[:\s]*)\s*([A-Za-z0-9_-]+)\b", re.IGNORECASE)

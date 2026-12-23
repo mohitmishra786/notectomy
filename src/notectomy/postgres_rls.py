@@ -52,7 +52,7 @@ from .store import (
     validate_write_boundary,
 )
 
-DEFAULT_DATABASE_URL = "postgresql://postgres:postgres@localhost:5433/agent_trace_research"
+DEFAULT_DATABASE_URL = "postgresql://postgres:postgres@localhost:5433/notectomy"
 
 
 def _utc_iso(dt: datetime | None) -> str | None:

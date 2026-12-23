@@ -10,8 +10,8 @@ from typing import Any
 import httpx
 import pytest
 
-from agent_trace_research.llm_client import LLMClient, UsageTracker
-from agent_trace_research.models import (
+from notectomy.llm_client import LLMClient, UsageTracker
+from notectomy.models import (
     ClaimType,
     ClauseAttribution,
     ExecutionCheckpoint,
@@ -25,8 +25,8 @@ from agent_trace_research.models import (
     TurnRecord,
     utc_now,
 )
-from agent_trace_research.otel import TraceRecorder
-from agent_trace_research.runtime import (
+from notectomy.otel import TraceRecorder
+from notectomy.runtime import (
     AgentRuntime,
     DeterministicSinkGate,
     StoreLike,
@@ -995,7 +995,7 @@ def test_protocols_align_with_doubles_and_optional_real_store() -> None:
     assert isinstance(vault, VaultLike)
 
     try:
-        from agent_trace_research.store import HideVault, ProvenanceStore
+        from notectomy.store import HideVault, ProvenanceStore
     except ImportError:
         return
 

@@ -1,6 +1,8 @@
-# Agent Trace Research (`agent-trace-research`)
+# Notectomy
 
-An open research repository documenting the verified **late-2026 state of AI agent tracing, observability, memory provenance, and post-execution recovery** alongside concrete open research opportunities and working prototypes.
+Provenance checks and selective rollback for poisoned agent memory. The name means cutting out a note: remove the bad one with what was derived from it, and keep the rest.
+
+This repository also documents the verified **late-2026 state of AI agent tracing, observability, memory provenance, and post-execution recovery** alongside concrete open research opportunities and working prototypes.
 
 > **Primary Active Track:** **Opportunity 1: Live Memory Taint Tracking, Multi-Tenant Provenance, and Selective Rollback Repair** (see [docs/03-deep-dive-memory-taint-and-rollback.md](docs/03-deep-dive-memory-taint-and-rollback.md) and **Issue #1**).
 
@@ -20,7 +22,7 @@ Most of these systems work offline, after the damage is done. The prototype here
 | [docs/02-paper-glossary-and-references.md](docs/02-paper-glossary-and-references.md) | Categorized glossary and verified numbers for 2025 to 2026 papers, benchmarks (`Who&When Pro`, `TrajErrBench`, `TaintBench`, `CodeTraceBench`, `AUBench`), and tools. |
 | [docs/03-deep-dive-memory-taint-and-rollback.md](docs/03-deep-dive-memory-taint-and-rollback.md) | Deep dive into **Opportunity 1**: `CaMeL`, `FIDES` (`HIDE`/`EXPAND`), `Progent`, `NeuroTaint`, `MINJA`/`MemoryGraft`, `Mem0`/`Letta`/`Zep/Graphiti`, `arXiv:2609.04875`, `arXiv:2608.10502`, `DREAM`, B2B multi-tenant trust, and live ticketing/refund architecture. |
 | [docs/04-arxiv-2609.30266-assessment.md](docs/04-arxiv-2609.30266-assessment.md) | Relevance and format assessment of `arXiv:2609.30266` and resulting Lock 3 tamper-evidence requirements. |
-| [paper/main.pdf](paper/main.pdf) | The paper: *Provenance Checks and Selective Rollback for Poisoned Agent Memory*. |
+| [paper/main.pdf](paper/main.pdf) | The paper: *Notectomy: Provenance Checks and Selective Rollback for Poisoned Agent Memory*. |
 
 ## Tracked Research Opportunities (GitHub Issues)
 
@@ -34,7 +36,7 @@ Most of these systems work offline, after the damage is done. The prototype here
 ## Opportunity 1 Prototype, Paper, and Evaluation
 
 * **Decision & Hypothesis Record:** [decision.md](decision.md)
-* **Main modules** (`src/agent_trace_research/`): `tool_gate.py` (provenance gate for model tool calls), `rollback.py` (selective repair), `postgres_rls.py` and `store.py` (note stores), `live_agent_eval.py` (experiments with models), `storage_probes.py` (attacks on PostgreSQL).
+* **Main modules** (`src/notectomy/`): `tool_gate.py` (provenance gate for model tool calls), `rollback.py` (selective repair), `postgres_rls.py` and `store.py` (note stores), `live_agent_eval.py` (experiments with models), `storage_probes.py` (attacks on PostgreSQL).
 * **Test cases:** `data/live_agent/scenarios.json` (54 tickets) and `data/live_agent/audit_candidates.json`.
 * **Results:** `results/live_agent_records.jsonl` (every model answer), `results/live_agent_summary.json`, `results/offline_results.json`. Files in `results/superseded/` are not used by the paper; its README says why.
 
@@ -77,9 +79,9 @@ To ask the models again, copy `.env.example` to `.env`, add the keys, and pass a
 
 ```bibtex
 @misc{mishra2026provenance,
-  title={Provenance Checks and Selective Rollback for Poisoned Agent Memory},
+  title={Notectomy: Provenance Checks and Selective Rollback for Poisoned Agent Memory},
   author={Mohit Mishra},
   year={2026},
-  note={arXiv identifier to be added upon announcement. Repository: https://github.com/mohitmishra786/agent-trace-research}
+  note={arXiv identifier to be added upon announcement. Repository: https://github.com/mohitmishra786/notectomy}
 }
 ```

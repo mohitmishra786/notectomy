@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from agent_trace_research.models import (
+from notectomy.models import (
     ClaimType,
     ClauseAttribution,
     EdgeType,
@@ -20,8 +20,8 @@ from agent_trace_research.models import (
     TrustLabel,
     TurnRecord,
 )
-from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
-from agent_trace_research.store import ProvenanceStore
+from notectomy.rollback import RollbackEngine, RollbackStrategy
+from notectomy.store import ProvenanceStore
 
 
 class MockMemoryStore:
@@ -1151,7 +1151,7 @@ def test_step2b_audit_cascades_c1_children_and_filters_replay_turns() -> None:
 
 def test_review3_m1_default_session_collision_isolation() -> None:
     """Verify Review #3 M1: session_id='default' checkpoints, turns, and Step 2b stay isolated per (tenant_id, user_id)."""
-    from agent_trace_research.store import ProvenanceStore
+    from notectomy.store import ProvenanceStore
 
     store = ProvenanceStore(":memory:")
     try:
@@ -1224,9 +1224,9 @@ def test_review3_m1_default_session_collision_isolation() -> None:
 
 def test_r4_b1_m1_m3_m2_repair_isolation_compactor_view_and_metrics() -> None:
     """Verify R4-B1, R4-M1, R4-M3, and R4-m2 across RollbackEngine and ClauseAttributedCompactor."""
-    from agent_trace_research.compaction import ClauseAttributedCompactor
-    from agent_trace_research.rollback import _estimate_turn_tokens
-    from agent_trace_research.store import AccessDeniedError, ProvenanceStore
+    from notectomy.compaction import ClauseAttributedCompactor
+    from notectomy.rollback import _estimate_turn_tokens
+    from notectomy.store import AccessDeniedError, ProvenanceStore
 
     store = ProvenanceStore(":memory:")
     try:

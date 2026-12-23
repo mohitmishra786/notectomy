@@ -97,7 +97,7 @@ def _span_to_record(span: ReadableSpan) -> dict[str, Any]:
 class TraceRecorder:
     """In-memory OpenTelemetry trace recorder for deterministic and LLM spans."""
 
-    def __init__(self, instrumentation_name: str = "agent_trace_research.otel") -> None:
+    def __init__(self, instrumentation_name: str = "notectomy.otel") -> None:
         self._exporter = InMemorySpanExporter()
         self._provider = TracerProvider()
         self._provider.add_span_processor(SimpleSpanProcessor(self._exporter))

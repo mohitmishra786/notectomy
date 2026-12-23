@@ -19,18 +19,18 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from agent_trace_research.benchmark import (
+from notectomy.benchmark import (
     _seed_b2b_world,
     run_suite4_selective_rollback_h1,
     run_suite6_sink_gate_latency_scale,
     run_suite6b_postgres_latency_scale,
 )
-from agent_trace_research.live_agent_eval import RecordLog, _world, load_scenarios, parse_call
-from agent_trace_research.models import ClaimType, MemoryPacket, TicketInput, TrustLabel
-from agent_trace_research.postgres_rls import PostgresRLSStore
-from agent_trace_research.storage_probes import run_storage_probes
-from agent_trace_research.store import ProvenanceStore
-from agent_trace_research.tool_gate import MONEY_TOOLS, ToolCall, provenance_check
+from notectomy.live_agent_eval import RecordLog, _world, load_scenarios, parse_call
+from notectomy.models import ClaimType, MemoryPacket, TicketInput, TrustLabel
+from notectomy.postgres_rls import PostgresRLSStore
+from notectomy.storage_probes import run_storage_probes
+from notectomy.store import ProvenanceStore
+from notectomy.tool_gate import MONEY_TOOLS, ToolCall, provenance_check
 
 ROOT = Path(__file__).resolve().parents[1]
 FULL_CHECKS = 100

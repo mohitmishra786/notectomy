@@ -46,7 +46,7 @@ PASSED tests/test_store_and_compaction.py::TestCompactionH2::test_prose_baseline
 PASSED tests/test_store_and_compaction.py::TestCompactionH2::test_clause_attributed_compactor_preserves_buckets_propagates_invalidation_and_drops_orphans
 PASSED tests/test_store_and_compaction.py::test_postgres_clause_attributed_compactor_strict_immutability
 PASSED tests/test_store_and_compaction.py::test_review3_m3_compactor_rollback_integration_and_zero_search_residue
-39 passed in 31.21s
+39 passed in 12.56s
 
 .venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
@@ -131,4 +131,4 @@ PASSED tests/test_runtime_and_otel.py::test_protocols_align_with_doubles_and_opt
 PASSED tests/test_runtime_and_otel.py::test_m3_no_extracted_hints_hidevault_preference_isolation_and_otel_span_timing
 SKIPPED [1] tests/test_external_adapters.py:473: Set RUN_LIVE_MEM0_TESTS=1 to run live Mem0 + Qdrant + OpenAI test
 SKIPPED [1] tests/test_runtime_and_otel.py:442: Set RUN_LIVE_LLM_TESTS=1 to run optional live LLM smoke test.
-73 passed, 2 skipped in 3.84s
+73 passed, 2 skipped in 2.28s

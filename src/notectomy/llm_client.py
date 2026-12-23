@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 import httpx
 from pydantic import BaseModel
 
-from agent_trace_research.otel import TraceRecorder
+from notectomy.otel import TraceRecorder
 
 _CODE_FENCE_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)\s*```", re.IGNORECASE)
 _THINK_BLOCK_RE = re.compile(r"<think>[\s\S]*?</think>", re.IGNORECASE)

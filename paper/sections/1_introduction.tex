@@ -5,7 +5,7 @@ A support agent reads a ticket, looks up the order, and issues a refund. To be u
 
 Two questions follow. \emph{Before a payment}, how can the system tell that an account number came from an old message and not from the order database? \emph{After an attack is found}, how can the system remove its effects without erasing everything the agent has learned? Deleting the bad note is not enough when a summary written yesterday already repeats it~\citep{yao2026unlearning}.
 
-We study both questions on one concrete system, a refund agent that serves several companies from one database (Figure~\ref{fig:architecture}). Every saved note carries a record of where it came from. A check in front of the payment tool reads these records. A repair procedure follows them backwards and forwards when a note turns out to be bad.
+We study both questions on one concrete system, a refund agent that serves several companies from one database (Figure~\ref{fig:architecture}). We call our defenses \emph{Notectomy}, because the aim is to cut out a bad note and leave the rest of the memory in place. Every saved note carries a record of where it came from. A check in front of the payment tool reads these records. A repair procedure follows them backwards and forwards when a note turns out to be bad.
 
 \begin{figure}[t]
 \centering

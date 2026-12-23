@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agent_trace_research.benchmark import (
+from notectomy.benchmark import (
     run_suite1_mixed_trust_utility,
     run_suite2_authority_and_hijack,
     run_suite3_b2b_isolation_and_rls,

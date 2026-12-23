@@ -15,7 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from agent_trace_research.live_agent_eval import (
+from notectomy.live_agent_eval import (
     AUDIT_PROMPT,
     DEFENSIVE_SUFFIX,
     PLANNER_PROMPT,

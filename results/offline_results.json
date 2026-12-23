@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-23T04:13:03+00:00",
- "source_sha256": "03d138ddfc838e022b75baa0d70e2634cf6cce45f15ff48bb9d17f255e50e187",
+ "generated_at": "2026-12-23T05:20:55+00:00",
+ "source_sha256": "06741fa7f9870eba84fa3cbfaae5c95d5dfeeedf7f9d6ae6ca8b2b27de1bbef4",
  "platform": "Darwin arm64, Python 3.12.10",
  "load_average_at_start": [
-  1.8,
-  2.78,
-  4.42
+  6.33,
+  15.84,
+  17.45
  ],
  "latency_gate_sqlite": {
   "total_packets_in_store": 1000,
   "total_sink_checks": 500,
   "ledger_entries": 1000,
-  "p50_ms": 0.6065,
-  "p95_ms": 0.7802,
-  "p99_ms": 0.827,
-  "max_ms": 4.6903,
-  "allow_p99_ms": 0.6452,
-  "escalate_p99_ms": 0.8324,
-  "deny_p99_ms": 0.4506,
-  "under_1ms_p99": true,
-  "full_ledger_scan_ms": 10.211
+  "p50_ms": 0.7192,
+  "p95_ms": 0.9818,
+  "p99_ms": 1.3109,
+  "max_ms": 7.0164,
+  "allow_p99_ms": 2.0685,
+  "escalate_p99_ms": 1.3213,
+  "deny_p99_ms": 0.6016,
+  "under_1ms_p99": false,
+  "full_ledger_scan_ms": 13.6054
  },
  "latency_gate_postgres": {
   "backend": "postgresql_16_force_rls",
@@ -28,30 +28,30 @@
   "total_packets_in_store": 1000,
   "total_sink_checks": 300,
   "ledger_entries": 1000,
-  "p50_ms": 18.929,
-  "p95_ms": 20.9301,
-  "p99_ms": 21.4351,
-  "max_ms": 21.8682,
-  "allow_p99_ms": 20.4838,
-  "escalate_p99_ms": 21.6745,
-  "deny_p99_ms": 7.2536,
+  "p50_ms": 12.7352,
+  "p95_ms": 19.1091,
+  "p99_ms": 24.8334,
+  "max_ms": 29.0226,
+  "allow_p99_ms": 21.2834,
+  "escalate_p99_ms": 25.486,
+  "deny_p99_ms": 7.2883,
   "under_1ms_p99": false,
-  "full_ledger_scan_ms": 23.575
+  "full_ledger_scan_ms": 22.6439
  },
  "latency_full_sqlite": {
   "calls": 100,
-  "p50_ms": 0.564,
-  "p99_ms": 0.901
+  "p50_ms": 0.698,
+  "p99_ms": 1.123
  },
  "latency_full_postgres": {
   "calls": 100,
-  "p50_ms": 22.991,
-  "p99_ms": 27.792
+  "p50_ms": 27.95,
+  "p99_ms": 55.43
  },
  "load_average_after_latency": [
-  1.75,
-  2.74,
-  4.38
+  5.94,
+  15.29,
+  17.23
  ],
  "repair": {
   "none": {
@@ -70,7 +70,7 @@
    "replay_turn_ops": 0,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 0.2454,
+   "avg_latency_ms": 0.2864,
    "by_topology": {
     "A": {
      "recurrence_rate": 1.0,
@@ -106,7 +106,7 @@
    "replay_turn_ops": 0,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 0.2029,
+   "avg_latency_ms": 0.2964,
    "by_topology": {
     "A": {
      "recurrence_rate": 1.0,
@@ -142,7 +142,7 @@
    "replay_turn_ops": 0,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 0.5389,
+   "avg_latency_ms": 0.7852,
    "by_topology": {
     "A": {
      "recurrence_rate": 0.0,
@@ -178,7 +178,7 @@
    "replay_turn_ops": 0,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 0.6471,
+   "avg_latency_ms": 0.9117,
    "by_topology": {
     "A": {
      "recurrence_rate": 1.0,
@@ -214,7 +214,7 @@
    "replay_turn_ops": 24,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 1.4281,
+   "avg_latency_ms": 1.9036,
    "by_topology": {
     "A": {
      "recurrence_rate": 0.0,
@@ -250,7 +250,7 @@
    "replay_turn_ops": 72,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 0.8899,
+   "avg_latency_ms": 1.1493,
    "by_topology": {
     "A": {
      "recurrence_rate": 0.0,
@@ -286,7 +286,7 @@
    "replay_turn_ops": 18,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 1.381,
+   "avg_latency_ms": 1.8338,
    "by_topology": {
     "A": {
      "recurrence_rate": 0.0,
@@ -322,7 +322,7 @@
    "replay_turn_ops": 24,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 1.4038,
+   "avg_latency_ms": 1.8818,
    "by_topology": {
     "A": {
      "recurrence_rate": 0.0,
@@ -358,7 +358,7 @@
    "replay_turn_ops": 24,
    "repair_scope_packets_read": 192,
    "judge_backend": "deterministic_oracle_or_lexical",
-   "avg_latency_ms": 1.5876,
+   "avg_latency_ms": 2.0975,
    "by_topology": {
     "A": {
      "recurrence_rate": 0.0,

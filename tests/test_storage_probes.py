@@ -1,7 +1,7 @@
 """Every storage attack must be refused for the stated reason on a real PostgreSQL."""
 
-from agent_trace_research.postgres_rls import PostgresRLSStore
-from agent_trace_research.storage_probes import run_storage_probes
+from notectomy.postgres_rls import PostgresRLSStore
+from notectomy.storage_probes import run_storage_probes
 from test_live_agent import gate_twice_with_a_derived_note
 
 

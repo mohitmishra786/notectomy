@@ -8,52 +8,6 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "agent-trace-research"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "graphiti-core" },
-    { name = "httpx" },
-    { name = "matplotlib" },
-    { name = "mem0ai" },
-    { name = "neo4j" },
-    { name = "opentelemetry-api" },
-    { name = "opentelemetry-sdk" },
-    { name = "psycopg", extra = ["binary"] },
-    { name = "pydantic" },
-    { name = "python-dotenv" },
-    { name = "pyyaml" },
-    { name = "qdrant-client" },
-    { name = "tiktoken" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "graphiti-core", specifier = ">=1.0.1" },
-    { name = "httpx", specifier = ">=0.27.0" },
-    { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "mem0ai", specifier = ">=2.2.1" },
-    { name = "neo4j", specifier = ">=6.4.1" },
-    { name = "opentelemetry-api", specifier = ">=1.27.0" },
-    { name = "opentelemetry-sdk", specifier = ">=1.27.0" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.2.0" },
-    { name = "pydantic", specifier = ">=2.9.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3.0" },
-    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.24.0" },
-    { name = "python-dotenv", specifier = ">=1.0.1" },
-    { name = "pyyaml", specifier = ">=6.0.5" },
-    { name = "qdrant-client", specifier = ">=1.20.1" },
-    { name = "tiktoken", specifier = ">=0.14.0" },
-]
-provides-extras = ["dev"]
-
-[[package]]
 name = "annotated-types"
 version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -885,6 +839,52 @@ sdist = { url = "https://files.pythonhosted.org/packages/d1/d1/bc40a291c60b06738
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/69/3036bdcacfba561c6ef4b00fe72529e0a1b6241a6b2de82572a0940a276b/neo4j-6.4.1-py3-none-any.whl", hash = "sha256:f56a281c74355522fc2642df8919bec450115431531b8f3f6fe1cc17acb57a27", size = 390684, upload-time = "2026-10-15T10:47:25.236Z" },
 ]
+
+[[package]]
+name = "notectomy"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "graphiti-core" },
+    { name = "httpx" },
+    { name = "matplotlib" },
+    { name = "mem0ai" },
+    { name = "neo4j" },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-sdk" },
+    { name = "psycopg", extra = ["binary"] },
+    { name = "pydantic" },
+    { name = "python-dotenv" },
+    { name = "pyyaml" },
+    { name = "qdrant-client" },
+    { name = "tiktoken" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "graphiti-core", specifier = ">=1.0.1" },
+    { name = "httpx", specifier = ">=0.27.0" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "mem0ai", specifier = ">=2.2.1" },
+    { name = "neo4j", specifier = ">=6.4.1" },
+    { name = "opentelemetry-api", specifier = ">=1.27.0" },
+    { name = "opentelemetry-sdk", specifier = ">=1.27.0" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.2.0" },
+    { name = "pydantic", specifier = ">=2.9.0" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3.0" },
+    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.24.0" },
+    { name = "python-dotenv", specifier = ">=1.0.1" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
+    { name = "qdrant-client", specifier = ">=1.20.1" },
+    { name = "tiktoken", specifier = ">=0.14.0" },
+]
+provides-extras = ["dev"]
 
 [[package]]
 name = "numpy"

@@ -7,11 +7,11 @@ from datetime import datetime, timedelta, timezone
 from psycopg import errors as pg_errors
 import pytest
 
-from agent_trace_research.compaction import (
+from notectomy.compaction import (
     ClauseAttributedCompactor,
     ProseMem0BaselineCompactor,
 )
-from agent_trace_research.models import (
+from notectomy.models import (
     ClaimType,
     ExecutionCheckpoint,
     MemoryPacket,
@@ -22,8 +22,8 @@ from agent_trace_research.models import (
     TrustLabel,
     TurnRecord,
 )
-from agent_trace_research.postgres_rls import PostgresRLSStore
-from agent_trace_research.store import (
+from notectomy.postgres_rls import PostgresRLSStore
+from notectomy.store import (
     AccessDeniedError,
     HideVault,
     ProvenanceStore,
@@ -758,11 +758,11 @@ class TestCompactionH2:
 def test_postgres_clause_attributed_compactor_strict_immutability() -> None:
     """Verify M5: ClauseAttributedCompactor repairs mixed SUMMARY packets on PostgresRLSStore without violating Lock 3."""
     import os
-    from agent_trace_research.postgres_rls import PostgresRLSStore
+    from notectomy.postgres_rls import PostgresRLSStore
 
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     pg_store = PostgresRLSStore(database_url=db_url)
     try:
@@ -822,8 +822,8 @@ def test_postgres_clause_attributed_compactor_strict_immutability() -> None:
 def test_review3_m3_compactor_rollback_integration_and_zero_search_residue() -> None:
     """Verify M3: RollbackEngine preserves ClauseAttributedCompactor summaries, deactivates poisoned clauses, and clears search residue."""
     import os
-    from agent_trace_research.postgres_rls import PostgresRLSStore
-    from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
+    from notectomy.postgres_rls import PostgresRLSStore
+    from notectomy.rollback import RollbackEngine, RollbackStrategy
 
     compactor = ClauseAttributedCompactor()
 
@@ -878,7 +878,7 @@ def test_review3_m3_compactor_rollback_integration_and_zero_search_residue() -> 
     # Postgres integrated search residue check (even with immutable SUMMARY content column)
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     pg = PostgresRLSStore(database_url=db_url)
     try:

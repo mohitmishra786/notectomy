@@ -8,7 +8,7 @@ import time
 from psycopg import errors as pg_errors
 import pytest
 
-from agent_trace_research.models import (
+from notectomy.models import (
     ClaimType,
     ClauseAttribution,
     MemoryPacket,
@@ -18,9 +18,9 @@ from agent_trace_research.models import (
     SinkDecision,
     TrustLabel,
 )
-from agent_trace_research.postgres_rls import PostgresRLSStore
-from agent_trace_research.runtime import DeterministicSinkGate
-from agent_trace_research.store import (
+from notectomy.postgres_rls import PostgresRLSStore
+from notectomy.runtime import DeterministicSinkGate
+from notectomy.store import (
     AccessDeniedError,
     GENESIS_HASH,
     ProvenanceStore,
@@ -425,7 +425,7 @@ def test_sqlite_verify_packet_commitments_and_sink_gate_latency_guard() -> None:
 def test_postgres_lock3_privilege_separation_triggers_and_ledger_integrity() -> None:
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     store = PostgresRLSStore(database_url=db_url)
     try:
@@ -649,14 +649,14 @@ def test_sqlite_lock3_ancestor_and_metadata_tamper_fail_closed() -> None:
 
 def test_postgres_lock1_lock3_roles_ledger_rls_and_runtime_rollback() -> None:
     """Verify C2 fixes: ledger FORCE RLS, trigger blocking app_runtime trusted mint/orders, and live runtime+rollback on PG."""
-    from agent_trace_research.models import TicketInput
-    from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
-    from agent_trace_research.runtime import AgentRuntime
-    from agent_trace_research.store import HideVault
+    from notectomy.models import TicketInput
+    from notectomy.rollback import RollbackEngine, RollbackStrategy
+    from notectomy.runtime import AgentRuntime
+    from notectomy.store import HideVault
 
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     store = PostgresRLSStore(database_url=db_url)
     try:
@@ -806,8 +806,8 @@ def test_postgres_lock1_lock3_roles_ledger_rls_and_runtime_rollback() -> None:
 
 def test_c1_c2_m1_m2_cross_tenant_ledger_dos_enum_edges_and_non_superuser_rls() -> None:
     """Verify Review #2 fixes: per-tenant ledger isolation, DB-computed hashes, enum CHECK, edge triggers, non-superuser RLS."""
-    from agent_trace_research.models import EdgeType, ProvenanceEdge
-    from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
+    from notectomy.models import EdgeType, ProvenanceEdge
+    from notectomy.rollback import RollbackEngine, RollbackStrategy
 
     # Part A: SQLite role parity + per-tenant ledger isolation + M1 fake TRUSTED_SUPPORT rejection.
     s = ProvenanceStore()
@@ -913,7 +913,7 @@ def test_c1_c2_m1_m2_cross_tenant_ledger_dos_enum_edges_and_non_superuser_rls() 
     # Part B: PostgreSQL 16 C1/C2/M1/M2 verification.
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     pg = PostgresRLSStore(database_url=db_url)
     try:
@@ -1056,8 +1056,8 @@ def test_c1_c2_m1_m2_cross_tenant_ledger_dos_enum_edges_and_non_superuser_rls() 
 
 def test_review3_c1_rehabilitation_and_c2_cross_principal_edge_spoofing() -> None:
     """Verify Review #3 C1 & C2 fixes: zero app_runtime rehabilitation/laundering, per-principal ledger/edge RLS, edge corroboration."""
-    from agent_trace_research.models import EdgeType
-    from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
+    from notectomy.models import EdgeType
+    from notectomy.rollback import RollbackEngine, RollbackStrategy
 
     # Part A: SQLite C1 (explicit_parent_ids cannot rehabilitate; app_runtime cannot attest trusted_support_ids) & C2
     s = ProvenanceStore()
@@ -1188,7 +1188,7 @@ def test_review3_c1_rehabilitation_and_c2_cross_principal_edge_spoofing() -> Non
     # Part B: PostgreSQL 16 C1 & C2 enforcement
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     pg = PostgresRLSStore(database_url=db_url)
     try:
@@ -1293,9 +1293,9 @@ def test_review3_c1_rehabilitation_and_c2_cross_principal_edge_spoofing() -> Non
 
 def test_review4_c2_and_m1_sqlite_forged_clauses_edges_and_uninvalidations() -> None:
     """Verify Review #4 C2 & M1 on SQLite: forged TRUSTED clauses blocked/caught, unlogged edge sever & un-invalidation caught."""
-    from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
-    from agent_trace_research.runtime import AgentRuntime
-    from agent_trace_research.store import WriteViolationError
+    from notectomy.rollback import RollbackEngine, RollbackStrategy
+    from notectomy.runtime import AgentRuntime
+    from notectomy.store import WriteViolationError
 
     # Part A: C2 forged TRUSTED_DB/TRUSTED_POLICY clause_attributions
     s = ProvenanceStore()
@@ -1558,7 +1558,7 @@ def test_review4_postgres_c1_interleaved_principals_c2_clauses_m1_and_minor6() -
     """Verify Review #4 C1 (bucketed RLS chain), C2 (clause_attributions trigger), M1, and Minor 6 on PG 16."""
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     pg = PostgresRLSStore(database_url=db_url)
     try:
@@ -1834,9 +1834,9 @@ def test_b1_m5_m7_m17_hmac_rls_checkpoints_clause_updates_and_non_superuser_audi
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Verify B1 (HMAC principal GUC binding), M5 (checkpoint/turn ledger & backdate guard), M7 (clause flag audit & trust escalation guard), and M17 (non-superuser auditor ledger check)."""
-    from agent_trace_research.compaction import ClauseAttributedCompactor
-    from agent_trace_research.models import ExecutionCheckpoint, TurnRecord
-    from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
+    from notectomy.compaction import ClauseAttributedCompactor
+    from notectomy.models import ExecutionCheckpoint, TurnRecord
+    from notectomy.rollback import RollbackEngine, RollbackStrategy
 
     # 1) SQLite M5 + M7 regression checks
     sqlite_store = ProvenanceStore(":memory:")
@@ -2018,7 +2018,7 @@ def test_b1_m5_m7_m17_hmac_rls_checkpoints_clause_updates_and_non_superuser_audi
         sqlite_store.close()
 
     # 2) PostgreSQL B1 (HMAC principal GUC spoofing blocked) + M5 + M7 + M17
-    db_url = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5433/agent_trace_research")
+    db_url = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5433/notectomy")
     pg = PostgresRLSStore(db_url)
     try:
         pg.init_schema()
@@ -2207,9 +2207,9 @@ def test_b1_m5_m7_m17_hmac_rls_checkpoints_clause_updates_and_non_superuser_audi
 def test_r2_sqlite_immutability_verifier_ledger_seq_rollback_and_hmac_framing() -> None:
     """Verify R2 Findings 2, 3, and 18: SQLite/PG parity, ledger-order rollback against forged step_tau, & HMAC framing."""
     import os
-    from agent_trace_research.models import ExecutionCheckpoint, TurnRecord
-    from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
-    from agent_trace_research.store import _ledger_entry_hash, _packet_update_payload_hash
+    from notectomy.models import ExecutionCheckpoint, TurnRecord
+    from notectomy.rollback import RollbackEngine, RollbackStrategy
+    from notectomy.store import _ledger_entry_hash, _packet_update_payload_hash
 
     store = ProvenanceStore()
     try:
@@ -2377,7 +2377,7 @@ def test_r2_sqlite_immutability_verifier_ledger_seq_rollback_and_hmac_framing() 
     # Finding 18 & PG Finding 3 check
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     pg = PostgresRLSStore(database_url=db_url)
     try:
@@ -2450,10 +2450,10 @@ def test_r3_security_parity_rollback_scope_and_canonical_json() -> None:
     """Verify R3 fixes: SQLite parity (M1), rollback scope isolation (M2/M3), PG16 security-definer (B1), and JSON numbers (m8)."""
     from datetime import timedelta
     from psycopg import errors as pg_errors
-    from agent_trace_research.models import ClaimType, ExecutionCheckpoint, MemoryPacket, MemoryScope, TrustLabel, TurnRecord, utc_now
-    from agent_trace_research.postgres_rls import PostgresRLSStore
-    from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
-    from agent_trace_research.store import AccessDeniedError, ProvenanceStore, _packet_commitment_hash
+    from notectomy.models import ClaimType, ExecutionCheckpoint, MemoryPacket, MemoryScope, TrustLabel, TurnRecord, utc_now
+    from notectomy.postgres_rls import PostgresRLSStore
+    from notectomy.rollback import RollbackEngine, RollbackStrategy
+    from notectomy.store import AccessDeniedError, ProvenanceStore, _packet_commitment_hash
 
     # M1: SQLite parity with PG16 on auditor_repair write rejection and created_at/valid_at immutability
     st = ProvenanceStore(":memory:")
@@ -2579,7 +2579,7 @@ def test_r3_security_parity_rollback_scope_and_canonical_json() -> None:
     # B1 + m8: PG16 SECURITY DEFINER hardening, unscoped auditor caller binding, and canonical JSON number parity
     db_url = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5433/agent_trace_research",
+        "postgresql://postgres:postgres@localhost:5433/notectomy",
     )
     pg = PostgresRLSStore(database_url=db_url)
     try:
@@ -2641,7 +2641,7 @@ def test_r3_security_parity_rollback_scope_and_canonical_json() -> None:
             assert row is not None and row["payload_hash"] == _packet_commitment_hash(num_pkt)
 
         # 4) R4-M1 + R4-M2 + R4-B1: Principal-bounded all_packets, PG helper caller checks, and PG repair tenant guard
-        from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
+        from notectomy.rollback import RollbackEngine, RollbackStrategy
 
         pg.reset_tables()
         org_p = MemoryPacket(

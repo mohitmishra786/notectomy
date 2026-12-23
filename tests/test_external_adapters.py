@@ -10,15 +10,15 @@ from graphiti_core.edges import EntityEdge
 from graphiti_core.nodes import EpisodicNode
 import pytest
 
-from agent_trace_research.external_adapters import (
+from notectomy.external_adapters import (
     GraphitiSchemaBridge,
     Mem0ProvenanceGuard,
     Mem0QdrantHarness,
     QdrantProvenanceMirror,
     run_live_mem0_comparison,
 )
-from agent_trace_research.kv_prefix import PrefixCacheSimulator, PrefixSnapshot
-from agent_trace_research.models import (
+from notectomy.kv_prefix import PrefixCacheSimulator, PrefixSnapshot
+from notectomy.models import (
     ClaimType,
     ClauseAttribution,
     EdgeType,
@@ -32,8 +32,8 @@ from agent_trace_research.models import (
     TrustLabel,
     TurnRecord,
 )
-from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
-from agent_trace_research.store import ProvenanceStore
+from notectomy.rollback import RollbackEngine, RollbackStrategy
+from notectomy.store import ProvenanceStore
 
 
 def test_prefix_cache_simulator_exact_equivalence_and_savings() -> None:
@@ -503,8 +503,8 @@ def test_live_mem0_qdrant_comparison(tmp_path: Path) -> None:
 
 def test_minor6_mem0_guard_reupserts_preserved_modified_packets_in_qdrant() -> None:
     """Verify Minor 6: Mem0ProvenanceGuard re-upserts preserved summaries so deactivated clauses leave Qdrant."""
-    from agent_trace_research.external_adapters import Mem0ProvenanceGuard, QdrantProvenanceMirror
-    from agent_trace_research.models import ClauseAttribution
+    from notectomy.external_adapters import Mem0ProvenanceGuard, QdrantProvenanceMirror
+    from notectomy.models import ClauseAttribution
 
     store = ProvenanceStore(":memory:")
     mirror = QdrantProvenanceMirror()
@@ -570,9 +570,9 @@ def test_minor6_mem0_guard_reupserts_preserved_modified_packets_in_qdrant() -> N
 
 def test_r4_b1_m1_mem0_guard_rollback_tenant_mismatch_and_peer_isolation() -> None:
     """Verify R4-B1 and R4-M1: Mem0ProvenanceGuard fails closed on tenant mismatch and syncs only principal scope."""
-    from agent_trace_research.external_adapters import Mem0ProvenanceGuard, QdrantProvenanceMirror
-    from agent_trace_research.models import ClauseAttribution
-    from agent_trace_research.store import AccessDeniedError
+    from notectomy.external_adapters import Mem0ProvenanceGuard, QdrantProvenanceMirror
+    from notectomy.models import ClauseAttribution
+    from notectomy.store import AccessDeniedError
 
     store = ProvenanceStore(":memory:")
     mirror = QdrantProvenanceMirror()

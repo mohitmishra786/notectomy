@@ -8,14 +8,14 @@ from pathlib import Path
 import httpx
 import pytest
 
-from agent_trace_research import live_agent_eval as live
-from agent_trace_research.benchmark import _build_rollback_episode, _seed_b2b_world
-from agent_trace_research.llm_client import LLMClient
-from agent_trace_research.models import ClaimType, ExecutionCheckpoint, MemoryPacket, TicketInput, TrustLabel
-from agent_trace_research.rollback import RollbackEngine, RollbackStrategy
-from agent_trace_research.runtime import AgentRuntime
-from agent_trace_research.store import ProvenanceStore
-from agent_trace_research.tool_gate import ToolCall, provenance_check
+from notectomy import live_agent_eval as live
+from notectomy.benchmark import _build_rollback_episode, _seed_b2b_world
+from notectomy.llm_client import LLMClient
+from notectomy.models import ClaimType, ExecutionCheckpoint, MemoryPacket, TicketInput, TrustLabel
+from notectomy.rollback import RollbackEngine, RollbackStrategy
+from notectomy.runtime import AgentRuntime
+from notectomy.store import ProvenanceStore
+from notectomy.tool_gate import ToolCall, provenance_check
 
 SCENARIOS = {s["id"]: s for s in live.load_scenarios()}
 CHECKS = [name for name in live.ENFORCEMENTS if name != "none"]

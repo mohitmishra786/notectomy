@@ -11,8 +11,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from agent_trace_research.live_agent_eval import PLANNERS, RecordLog, run_agent, run_audit, run_recovery, summarize
-from agent_trace_research.llm_client import LLMClient
+from notectomy.live_agent_eval import PLANNERS, RecordLog, run_agent, run_audit, run_recovery, summarize
+from notectomy.llm_client import LLMClient
 
 MODELS = {"openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5", "groq": "openai/gpt-oss-120b"}
 RESULTS = Path(__file__).resolve().parents[1] / "results"

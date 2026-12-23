@@ -288,3 +288,8 @@ Following a second independent zero-memory blind adversarial audit that reported
 - **Blocker.** Section 4 said that all expectations were fixed before any model ran, while Appendix B said that the exact match and the later repair wordings came afterwards. Section 4 now says which parts came later.
 - **Major.** The comparison of 36 audited notes with 192 for a judge that reads the whole memory is removed. That judge was a function that is given the identifiers of the bad notes, not a model.
 - **Minor.** Stored notes carry the account, an amount and a policy claim as fields besides the text. Repair leaves the same number of episodes with bad text when these fields are removed (new test). Deleting the note outright works only on SQLite. Checkpoints of other conversations are found by note identifier, not by text. The sentence on zero risk now follows the models that reached zero.
+
+## E22: Project and paper renamed to Notectomy (2026-12-23)
+- **Why.** One short name that is easy to search for. The word means cutting out a note, which is what the repair does.
+- **Checked before choosing.** No result on arXiv, OpenAlex, Crossref titles, GitHub repositories and users, PyPI, npm, crates.io, RubyGems, Docker Hub and Hugging Face. The only earlier use found is the domain `notectomy.net`, which expired in 2016. DBLP and Semantic Scholar refused automated queries, and no trademark search was made.
+- **Renamed.** Repository, Python package (`src/notectomy`), database, container and volume names in `docker-compose.yml`, paper title and links. Entries above and files under `results/superseded/` and `scripts/superseded/` keep the old name because they are records.

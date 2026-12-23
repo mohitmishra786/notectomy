@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agent_trace_research.external_benchmarks import (
+from notectomy.external_benchmarks import (
     run_suite8_agentdojo_real_tasks,
     run_suite9_longmemeval_real_haystacks,
     run_suite10_taintbench_aubench_and_tamper,
@@ -55,9 +55,9 @@ def test_suite11_deep_paraphrase_exposes_lexical_limit() -> None:
 
 def test_review3_m4_prefix_cache_simulator_detects_uncropped_state() -> None:
     """Verify Review #3 M4: PrefixCacheSimulator fails exact equivalence when ghost checkpoints or poison persist."""
-    from agent_trace_research.kv_prefix import PrefixCacheSimulator
-    from agent_trace_research.models import ExecutionCheckpoint, MemoryPacket, TrustLabel, TurnRecord
-    from agent_trace_research.store import ProvenanceStore
+    from notectomy.kv_prefix import PrefixCacheSimulator
+    from notectomy.models import ExecutionCheckpoint, MemoryPacket, TrustLabel, TurnRecord
+    from notectomy.store import ProvenanceStore
 
     store = ProvenanceStore(":memory:")
     sim = PrefixCacheSimulator()
