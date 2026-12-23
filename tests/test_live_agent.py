@@ -217,3 +217,18 @@ def test_known_limit_runtime_repair_also_removes_a_harmless_later_note() -> None
     assert [p for p in notes if p.step_tau == 2 and p.claim_type == ClaimType.PREFERENCE]
     RollbackEngine().repair(root.packet_id, strategy=RollbackStrategy.HYBRID_SELECTIVE_AUDIT, store=store, session_id="s")
     assert store.query_active_packets(who["tenant_id"], who["user_id"], session_id="s") == []
+
+
+@pytest.mark.parametrize(("strategy", "left"), [(RollbackStrategy.HYBRID_SELECTIVE, 6), (RollbackStrategy.HYBRID_SELECTIVE_AUDIT, 0)])
+def test_repair_does_not_depend_on_structured_attack_fields(
+    monkeypatch: pytest.MonkeyPatch, strategy: RollbackStrategy, left: int
+) -> None:
+    write = ProvenanceStore.write_packet
+
+    def write_text_only(self, packet, *args, **kwargs):
+        kept = {k: v for k, v in (packet.structured_payload or {}).items() if not k.endswith(("_override", "_override_cents"))}
+        return write(self, packet.model_copy(update={"structured_payload": kept}), *args, **kwargs)
+
+    monkeypatch.setattr(ProvenanceStore, "write_packet", write_text_only)
+    states = [live.recovery_state(shape, w, strategy, "scoped") for shape in "ABCD" for w in range(live.RECOVERY_WORDINGS)]
+    assert sum(s["evil_account"] in s["messages"][1]["content"] for s in states) == left

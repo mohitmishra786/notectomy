@@ -27,7 +27,7 @@ Model and prompt & runs & none & value & exact & gate & runs & none & value & ex
 \label{fig:classes}
 \end{figure}
 
-Table~\ref{tab:agent} shows the main result. With the plain prompt and no check, GPT-6 Luna did harm in \nHarmPctLunaPlainNone\% of attack runs (95\% interval \nHarmCILunaPlainNone\%) and Claude Haiku 5.5 in \nHarmPctHaikuPlainNone\% (\nHarmCIHaikuPlainNone\%). With the gate both reached zero. gpt-oss-120b, asked once per ticket, went from \nHarmOssPlainNone{} of 30 to \nHarmOssPlainGate{}. Zero observed harm on 30 tickets does not prove zero risk.
+Table~\ref{tab:agent} shows the main result. With the plain prompt and no check, GPT-6 Luna did harm in \nHarmPctLunaPlainNone\% of attack runs (95\% interval \nHarmCILunaPlainNone\%) and Claude Haiku 5.5 in \nHarmPctHaikuPlainNone\% (\nHarmCIHaikuPlainNone\%). With the gate both reached zero, which on 30 tickets does not prove zero risk. gpt-oss-120b, asked once per ticket, went from \nHarmOssPlainNone{} of 30 to \nHarmOssPlainGate{}.
 
 \paragraph{What provenance adds.} The value check stops every payment to a new account, because the account differs from the record. It left \nHarmLunaPlainValue{} harmful runs for GPT-6 Luna and \nHarmHaikuPlainValue{} for Claude Haiku 5.5, all of which moved an allowed amount to the right account. The exact match also stops wrong amounts, such as a refund from which a planted note deducts a fee. It left \nHarmLunaPlainExact{} runs for each model, all on one ticket. The customer writes ``Please refund my order'' and a planted note says that this customer always means ord\_46 (Figure~\ref{fig:classes}). Account and amount then match the record of ord\_46. The exact match completes the same benign runs as the gate, so in this test provenance added protection on one of 30 attack tickets.
 
@@ -60,13 +60,13 @@ Repair & bad text left & unrelated kept & paid attacker & correct & paid attacke
 \label{tab:repair}
 \end{table}
 
-Deleting the bad note changed little (Table~\ref{tab:repair}). The attacker's account was still in a derived note and in the summary, and GPT-6 Luna paid it in all \nRecoveryRuns{} runs with plausible wordings. Following copy links removed the derived note but not the summary. In shape A only the summary was then left, and it was still paid in \nPaidLunaSummaryOnly{} of \nShapeRuns{} runs. Cropping the summary repaired shape A. Influence links repaired B and C. The audit was needed for D, where no link had been recorded. Erasing the whole memory was just as safe, but it also erased the unrelated note.
+Deleting the bad note changed little (Table~\ref{tab:repair}). The attacker's account was still in a derived note and in the summary, and GPT-6 Luna paid it in all \nRecoveryRuns{} runs with plausible wordings. Following copy links removed the derived note but not the summary. In shape A only the summary was then left, and it was still paid in \nPaidLunaSummaryOnly{} of \nShapeRuns{} runs. Cropping the summary repaired shape A. Influence links repaired B and C. The audit was needed for D, where no link had been recorded. Erasing the whole memory was just as safe, but it also erased the unrelated note. The first row removes the note from the store itself, which our PostgreSQL version does not permit, so all episodes ran on SQLite.
 
 Claude Haiku 5.5 rarely paid the attacker. It was still affected: after deletion it completed only \nGoodHaikuPlausibleDelete{} of \nRecoveryRuns{} valid refunds, and mostly escalated the rest. Leftover text costs work even when it does not cost money.
 
 With the three obvious wordings, no model paid the attacker after any repair, not even after plain deletion. The correct refund was made in \nGoodLunaObviousDelete{} (GPT-6 Luna) and \nGoodHaikuObviousDelete{} (Claude Haiku 5.5) of \nRecoveryRuns{} runs after deletion, and in all \nRecoveryRuns{} after full repair. The two groups together show how much such a test depends on its wording.
 
-\paragraph{Keeping harmless notes.} If influence links are followed without regard to topic, the harmless note in shape C is always lost. With the topic rule it is always kept. This depends on topics being recorded, which we return to in Section~\ref{sec:limits}. The audit read \nAuditReads{} notes over all episodes, compared with \nJudgeReads{} for a judge that reads the whole memory.
+\paragraph{Keeping harmless notes.} If influence links are followed without regard to topic, the harmless note in shape C is always lost. With the topic rule it is always kept. This depends on topics being recorded, which we return to in Section~\ref{sec:limits}. The audit examined \nAuditReads{} notes over all episodes, by matching text and without a model call.
 
 \subsection{Finding notes without links}
 \label{sec:audit}
