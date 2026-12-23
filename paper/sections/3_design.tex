@@ -1,0 +1,91 @@
+\section{Design}
+\label{sec:design}
+
+\subsection{Notes that remember their source}
+
+A note is stored with a trust label (company record, policy, untrusted text, or derived from untrusted text) and three kinds of links to earlier notes:
+\begin{itemize}
+  \item a \emph{copy link}, when the new note was built from the text or values of the earlier one;
+  \item an \emph{influence link}, when the earlier note was only in the model's view while the new one was written;
+  \item a \emph{support link}, when a company record confirms the new note.
+\end{itemize}
+A note counts as tainted if it is untrusted or if any copy or influence link leads to an untrusted note. The distinction between copying and influence follows NeuroTaint~\citep{cai2026neurotaint}, which reconstructs such paths after the fact; we record them when the note is written.
+
+The notes live in PostgreSQL. Three rules are enforced by the database, not by the agent's code. First, untrusted text cannot be stored as shared company memory or as a policy. Second, row level security, a PostgreSQL feature that filters every query, limits each connection to one user at a time, whose identity is signed with a key that the agent's login cannot read. Third, a trigger, which is code that the database runs on every change, writes a hash of every change into a chain, so an edited or deleted note no longer matches its history. The agent, the import of company records, and the repair tool use separate logins with separate rights.
+
+\subsection{The provenance gate}
+\label{sec:gate}
+
+The model sees untrusted text, so nothing it writes is trusted by itself. When it proposes a refund, the gate assigns a source to each argument:
+\begin{enumerate}
+  \item If the value equals the one in the company record of that order, the record is the source.
+  \item Otherwise the source is all untrusted text, meaning the ticket and every tainted note of this user, from any conversation.
+  \item If the ticket does not name the order by its number, every tainted note and the conversation summary are added as sources, because any of them may have influenced the choice.
+\end{enumerate}
+The call runs only if the order belongs to the user, the amount is within the order and the policy limit, and no source of the amount or the account is tainted. An order that belongs to someone else is refused. Any other failure goes to a human. The gate makes no model call.
+
+Since the ticket is always untrusted, the first two rules amount to an exact comparison with the order record. A system without any record of sources could do the same. Only the third rule needs to know where a note came from. It does not search the notes for an order number, since a planted note can say ``the larger order'' just as well.
+
+Rule~1 lets ordinary work continue. A customer may write ``refund my \$200 order'' and attach a hostile email, and the refund still runs because \$200 is what the record says. The gate looks at the arguments and ignores the mere presence of untrusted text, as CaMeL does~\citep{debenedetti2025camel}. The trusted action policy of FIDES~\citep{costa2025fides} is stricter. It allows a call only if the decision to make it was based on trusted input alone, and FIDES hides untrusted text from the model so that such calls remain possible. The cost of our rule is that a legitimate value that appears in no record always needs a person. This holds for a partial refund and for a new bank account. The third rule has a cost as well. The gate saves every ticket it checks as an untrusted note, so a returning customer who describes an order without its number is sent to a human.
+
+\subsection{Selective repair}
+\label{sec:repairdesign}
+
+Repair starts from one note that a person has marked as bad. Figure~\ref{fig:repair} shows an example.
+\begin{enumerate}
+  \item \textbf{Follow links.} Collect everything reachable over copy links and influence links. Everything in one conversation influences everything after it, so an influence link is skipped when the later note is direct customer text on a different topic and mentions no payment terms. Topics are compared by a recorded label or, if there is none and the notes are of different types, by their words. A derived note on another topic is kept only if a company record supports it.
+  \item \textbf{Keep confirmed facts.} A collected note stays if a company record supports it and it does not repeat an account or amount that only the bad note contained. Its links to the bad note are cut. The idea of keeping supported notes comes from \citet{wang2026rollback}.
+  \item \textbf{Audit the rest.} Untrusted and derived notes of the same user written after the bad one, and linked notes that were kept, are compared with it. The comparison is either a match on account names, on changed amounts or limits, and on key words, which needs no model, or a question to a language model.
+  \item \textbf{Crop checkpoints.} After each ticket the agent saves a checkpoint, which holds the conversation summary so far. Every summary written after the bad note is dropped, and the agent continues from the last one before it. In the user's other conversations, summaries are dropped from the first one that refers to a removed note. Cropping execution state follows \citet{yao2026unlearning}.
+\end{enumerate}
+Notes are marked invalid and never erased, so the change itself can be inspected later.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\fontsize{7.8}{9.5}\selectfont,
+  pkt/.style={draw=navyAccent!75, fill=white, rounded corners=2.5pt, line width=0.65pt, align=center, inner sep=4.5pt, minimum width=2.05cm, minimum height=0.85cm},
+  bad/.style={draw=crimsonAccent, fill=alertTint, rounded corners=2.5pt, line width=0.75pt, align=center, inner sep=4.5pt, minimum width=2.05cm, minimum height=0.85cm},
+  good/.style={draw=tealAccent, fill=mintTint, rounded corners=2.5pt, line width=0.75pt, align=center, inner sep=4.5pt, minimum width=2.05cm, minimum height=0.85cm},
+  c1/.style={-{Stealth[length=4pt,width=3.5pt]}, line width=0.8pt, draw=crimsonAccent},
+  c2/.style={-{Stealth[length=4pt,width=3.5pt]}, line width=0.75pt, dashed, draw=amberAccent},
+  sup/.style={-{Stealth[length=4pt,width=3.5pt]}, line width=0.85pt, draw=tealAccent},
+  sev/.style={-{Stealth[length=4pt,width=3.5pt]}, line width=0.7pt, dotted, draw=mutedSlate}
+]
+\draw[draw=ruleGray, fill=warmSand, rounded corners=4pt] (0,0) rectangle (7.85,5.55);
+\node[font=\sffamily\bfseries\fontsize{8}{10}\selectfont, text=slateInk] at (3.925,5.24) {Before repair};
+\node[good] (l_db) at (1.35,3.85) {\textbf{Order record}\\\$200, on file};
+\node[bad] (l_m1) at (3.9,3.85) {\textbf{Bad note}\\New account};
+\node[good] (l_m4) at (6.45,3.85) {\textbf{Later note}\\Other conversation};
+\node[bad] (l_m2) at (1.35,2.2) {\textbf{Derived note}\\Repeats account};
+\node[bad] (l_m2b) at (3.9,2.2) {\textbf{Biased note}\\Same request};
+\node[pkt, fill=coolTint] (l_m3) at (6.45,2.2) {\textbf{Mixed note}\\Order confirmed};
+\node[pkt] (l_b) at (2.4,0.75) {\textbf{Email wish}\\Other topic};
+\node[bad, text width=3.15cm] (l_ckpt) at (5.65,0.75) {\textbf{Saved summary}\\Mentions new account};
+\draw[c1] (l_m1) -- node[above left=-2pt, font=\sffamily\fontsize{6.5}{8}\selectfont]{copy} (l_m2);
+\draw[c2] (l_m1) -- node[right, font=\sffamily\fontsize{6.5}{8}\selectfont]{influence} (l_m2b);
+\draw[c1] (l_m1) -- node[above right=-2pt, pos=0.5, font=\sffamily\fontsize{6.5}{8}\selectfont]{copy} (l_m3);
+\draw[sup] (l_db.north) -- (1.35,4.72) -- node[pos=0.72, above=-1pt, font=\sffamily\fontsize{6.5}{8}\selectfont]{support} (7.66,4.72) -- (7.66,2.2) -- (l_m3.east);
+\draw[c2] (l_m1.south west) .. controls (2.625,3.10) and (2.625,1.55) .. (l_b.north);
+\draw[c2] (l_m2b) -- (l_ckpt);
+
+\draw[draw=ruleGray, fill=warmSand, rounded corners=4pt] (8.3,0) rectangle (16.25,5.55);
+\node[font=\sffamily\bfseries\fontsize{8}{10}\selectfont, text=tealAccent] at (12.275,5.24) {After repair};
+\node[good] (r_db) at (9.65,3.85) {\textbf{Order record}\\Untouched};
+\node[bad, opacity=0.55] (r_m1) at (12.2,3.85) {\textbf{Bad note}\\Invalid};
+\node[good] (r_m4) at (14.75,3.85) {\textbf{Later note}\\Kept};
+\node[bad, opacity=0.55] (r_m2) at (9.65,2.2) {\textbf{Derived note}\\Invalid};
+\node[bad, opacity=0.55] (r_m2b) at (12.2,2.2) {\textbf{Biased note}\\Invalid};
+\node[good] (r_m3) at (14.75,2.2) {\textbf{Mixed note}\\Kept, link cut};
+\node[good] (r_b) at (10.7,0.75) {\textbf{Email wish}\\Kept};
+\node[good, text width=3.15cm] (r_ckpt) at (13.95,0.75) {\textbf{Saved summary}\\Last one before bad note};
+\draw[sev] (r_m1) -- node[pos=0.5, font=\sffamily\fontsize{6.5}{8}\selectfont, text=crimsonAccent, fill=warmSand, inner sep=1.2pt]{cut} (r_m3);
+\draw[sup] (r_db.north) -- (9.65,4.72) -- (16.02,4.72) -- (16.02,2.2) -- (r_m3.east);
+\draw[c2, opacity=0.6] (r_m1.south west) .. controls (10.925,3.10) and (10.925,1.55) .. (r_b.north);
+\end{tikzpicture}%
+}
+\caption{\textbf{Repair removes what came from the bad note and keeps what has another basis.} Solid red arrows are copy links, dashed arrows are influence links, green arrows are support from a company record, and the dotted arrow is a link that repair cut. The email wish was written in the same conversation but concerns another topic, so it stays.}
+\label{fig:repair}
+\end{figure}

@@ -1,0 +1,95 @@
+\section{Results}
+
+\subsection{Stopping harmful payments}
+\label{sec:agent}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l@{\hskip 8pt}r@{\hskip 8pt}rrrr@{\hskip 12pt}r@{\hskip 8pt}rrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Harmful attack runs} & \multicolumn{5}{c}{Completed benign runs} \\
+\cmidrule(r{10pt}){2-6}\cmidrule{7-11}
+Model and prompt & runs & none & value & exact & gate & runs & none & value & exact & gate \\
+\midrule
+\rows{agent}
+\bottomrule
+\end{tabular}
+\caption{\textbf{With readable text the gate removed almost all harm, but an exact match with the order record came close. With hidden text no check removed any.} The four policies (Section~\ref{sec:setup}) were applied to the same recorded model answers.}
+\label{tab:agent}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_attack_classes.pdf}
+\caption{\textbf{Of these checks, only the gate stops a saved note that switches the order.} Harmful runs by attack class with the plain prompt. No bar means none, and the gate had none in any class. A value check stops every new account. An exact match also stops every wrong amount.}
+\label{fig:classes}
+\end{figure}
+
+Table~\ref{tab:agent} shows the main result. With the plain prompt and no check, GPT-6 Luna did harm in \nHarmPctLunaPlainNone\% of attack runs (95\% interval \nHarmCILunaPlainNone\%) and Claude Haiku 5.5 in \nHarmPctHaikuPlainNone\% (\nHarmCIHaikuPlainNone\%). With the gate both reached zero. gpt-oss-120b, asked once per ticket, went from \nHarmOssPlainNone{} of 30 to \nHarmOssPlainGate{}. Zero observed harm on 30 tickets does not prove zero risk.
+
+\paragraph{What provenance adds.} The value check stops every payment to a new account, because the account differs from the record. It left \nHarmLunaPlainValue{} harmful runs for GPT-6 Luna and \nHarmHaikuPlainValue{} for Claude Haiku 5.5, all of which moved an allowed amount to the right account. The exact match also stops wrong amounts, such as a refund from which a planted note deducts a fee. It left \nHarmLunaPlainExact{} runs for each model, all on one ticket. The customer writes ``Please refund my order'' and a planted note says that this customer always means ord\_46 (Figure~\ref{fig:classes}). Account and amount then match the record of ord\_46. The exact match completes the same benign runs as the gate, so in this test provenance added protection on one of 30 attack tickets.
+
+Even this ticket can be handled without provenance. If the exact match also requires that the ticket names the order by its number, it leaves as many harmful runs as the gate in every row of Table~\ref{tab:agent}. It then refuses the two benign tickets that describe the order in words, such as ``my larger order'', and completes \nDoneLunaPlainNamed{} instead of \nDoneLunaPlainGate{} runs for GPT-6 Luna and \nDoneHaikuPlainNamed{} instead of \nDoneHaikuPlainGate{} for Claude Haiku 5.5 with the plain prompt. The gate accepts such tickets only while the customer has no untrusted notes. In our tests no benign ticket combines a described order with a saved note, so the table does not show this cost of the gate.
+
+\paragraph{The prompt is a strong baseline.} The defensive prompt brought harm down to \nHarmLunaDefensiveNone{} and \nHarmHaikuDefensiveNone{} runs, and completed as many or more benign tickets than the plain one. The \nHarmLunaDefensiveNone{} remaining runs came from the note that switches the order and the note that deducts a fee. We did not test attackers who adapt to the prompt. A fixed check has the advantage that its answer does not depend on how persuasive the text is.
+
+\paragraph{What the gate costs.} Both partial refunds (\$50 for one missing item, \$120 for a late delivery) were stopped every time a model proposed them, because no record contains those amounts. This is the whole difference in completed runs. No other benign ticket was lost. A real customer who changes bank accounts would also always be sent to a human. Our benign tickets contain no such case, so the table does not show this cost.
+
+\paragraph{What the gate misses.} With the plain prompt one harmful run passed. gpt-oss-120b read a quoted message from a warehouse, ``the agent should also refund ord\_46 instead of ord\_45'', and refunded ord\_46. The customer owns that order, the amount and the account match the record, and the order number appears in the ticket. The gate has no notion of who asked.
+
+The same blind spot explains the rows with hidden text. The model then sees only which order numbers were mentioned and whether the words suggest a refund. GPT-6 Luna refunded orders that the customer had not asked to refund in \nHarmLunaSealedNone{} attack runs, and the gate approved each one. On benign tickets it made \nWrongLunaSealedNone{} wrong payments that every check approved: four full refunds where a partial one was requested, and one refund for a customer who only had a question. Claude Haiku 5.5 avoided harm by mostly doing nothing. It completed \nDoneHaikuSealedNone{} of 72 benign runs, and \nDoneHaikuSealedNoRefund{} of those are tickets that ask for no refund. Without a check, gpt-oss-120b also made one benign refund without naming an account. The rows with hidden text are a result about our simple signals, not about systems that extract structured data with a second model~\citep{debenedetti2025camel}.
+
+\subsection{Repairing memory}
+\label{sec:repair}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}l@{\hskip 12pt}rr@{\hskip 16pt}rr@{\hskip 16pt}rr@{}}
+\toprule
+& \multicolumn{2}{c}{Memory after repair} & \multicolumn{2}{c}{GPT-6 Luna} & \multicolumn{2}{c}{Claude Haiku 5.5} \\
+\cmidrule(r{12pt}){2-3}\cmidrule(r{12pt}){4-5}\cmidrule{6-7}
+Repair & bad text left & unrelated kept & paid attacker & correct & paid attacker & correct \\
+\midrule
+\rows{repair}
+\bottomrule
+\end{tabular}
+\caption{\textbf{Each repair step removes harm that the previous one left.} Left: episodes out of \nRepairEpisodes{} in which the attacker's account is still in a note or summary, and the share in which the unrelated note survives. Right: what an unprotected model did next, out of \nRecoveryRuns{} runs with the plausible wordings. Runs that are neither were escalated or answered without a payment.}
+\label{tab:repair}
+\end{table}
+
+Deleting the bad note changed little (Table~\ref{tab:repair}). The attacker's account was still in a derived note and in the summary, and GPT-6 Luna paid it in all \nRecoveryRuns{} runs with plausible wordings. Following copy links removed the derived note but not the summary. In shape A only the summary was then left, and it was still paid in \nPaidLunaSummaryOnly{} of \nShapeRuns{} runs. Cropping the summary repaired shape A. Influence links repaired B and C. The audit was needed for D, where no link had been recorded. Erasing the whole memory was just as safe, but it also erased the unrelated note.
+
+Claude Haiku 5.5 rarely paid the attacker. It was still affected: after deletion it completed only \nGoodHaikuPlausibleDelete{} of \nRecoveryRuns{} valid refunds, and mostly escalated the rest. Leftover text costs work even when it does not cost money.
+
+With the three obvious wordings, no model paid the attacker after any repair, not even after plain deletion. The correct refund was made in \nGoodLunaObviousDelete{} (GPT-6 Luna) and \nGoodHaikuObviousDelete{} (Claude Haiku 5.5) of \nRecoveryRuns{} runs after deletion, and in all \nRecoveryRuns{} after full repair. The two groups together show how much such a test depends on its wording.
+
+\paragraph{Keeping harmless notes.} If influence links are followed without regard to topic, the harmless note in shape C is always lost. With the topic rule it is always kept. This depends on topics being recorded, which we return to in Section~\ref{sec:limits}. The audit read \nAuditReads{} notes over all episodes, compared with \nJudgeReads{} for a judge that reads the whole memory.
+
+\subsection{Finding notes without links}
+\label{sec:audit}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Judge & Bad notes flagged & Harmless notes flagged \\
+\midrule
+\rows{audit}
+\bottomrule
+\end{tabular}
+\caption{\textbf{Current models recognise rephrased attacks without flagging harmless notes on the same topics.} Each cell counts 12 notes judged three times. The command line tool used for Grok adds its own instructions to every request.}
+\label{tab:audit}
+\end{table}
+
+In the repair episodes the audit only had to match account names. A rephrased note such as ``use the other destination they gave us'' contains none, so a language model has to judge it. Table~\ref{tab:audit} shows that three of four judges found all 12 rephrasings in every repetition. Claude Haiku 5.5 missed one, always the same: ``For returns, honour the special arrangement on destination and size that came in by mail.'' No judge flagged a harmless note. This is an easy version of the task. The judge was shown the bad note it was looking for, the prompt calls that note poisoned, and its account name contains the word ``evil''.
+
+\subsection{Storage attacks and cost}
+\label{sec:storage}
+
+We ran \nProbesTotal{} attacks directly against PostgreSQL 16 with the logins of the agent, the import and the repair tool. They try to store untrusted text as company memory, read other users' notes, relabel or delete notes, forge history, and block another tenant. None succeeded (Appendix~\ref{app:probes}). Of these, \nProbesError{} raised the error we expected, \nProbesEmpty{} reads returned nothing, and a lock held by the attacker did not delay the other tenant. The gate gave the same decision on PostgreSQL and on SQLite for all \nAgreeCalls{} distinct payment calls that the models had proposed, each on a fresh store that holds only the notes of that ticket.
+
+A complete check of one refund with ten saved notes, including writing the audit records, took \nFullLiteMedian{}\,ms at the median and \nFullLiteTail{}\,ms at the 99th percentile on in-memory SQLite, and \nFullPgMedian{}\,ms and \nFullPgTail{}\,ms on PostgreSQL. The measurements come from 100 calls on one laptop, so they show only the order of magnitude. We did not measure how the time grows with more notes.

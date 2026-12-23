@@ -1,0 +1,74 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=2.54cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgpagella}
+\usepackage{mathpazo}
+\usepackage[scale=0.88]{tgheros}
+\usepackage[expansion=false]{microtype}
+\usepackage{setspace}\setstretch{1.07}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{slateInk}{HTML}{1E242B}
+\definecolor{mutedSlate}{HTML}{5A6570}
+\definecolor{warmSand}{HTML}{F7F6F2}
+\definecolor{coolTint}{HTML}{EFF4F8}
+\definecolor{mintTint}{HTML}{EDF6F2}
+\definecolor{alertTint}{HTML}{FBEEEC}
+\definecolor{navyAccent}{HTML}{244C75}
+\definecolor{tealAccent}{HTML}{1D6A5B}
+\definecolor{crimsonAccent}{HTML}{A63631}
+\definecolor{amberAccent}{HTML}{B36B19}
+\definecolor{ruleGray}{HTML}{C9CFD4}
+
+\hypersetup{colorlinks=true, citecolor=navyAccent, linkcolor=navyAccent, urlcolor=navyAccent,
+  pdftitle={Provenance Checks and Selective Rollback for Poisoned Agent Memory}, pdfauthor={Mohit Mishra}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\parskip}{2mm}
+\setlength{\parindent}{0mm}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{1.2ex plus .4ex}{-0.8em}{\normalsize\bfseries}}
+\makeatother
+\emergencystretch=1.8em
+\graphicspath{{figures/}}
+\input{numbers}
+% Table rows need the primitive \input: LaTeX's own breaks the rule that follows.
+\newcommand{\rows}[1]{\csname @@input\endcsname tables/#1.tex }
+
+\title{\textbf{Provenance Checks and Selective Rollback\\for Poisoned Agent Memory}}
+\author{\textbf{Mohit Mishra}\\Independent Researcher\\\texttt{mohitmishra786687@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/0_abstract}
+\end{abstract}
+
+\input{sections/1_introduction}
+\input{sections/2_setting}
+\input{sections/3_design}
+\input{sections/4_setup}
+\input{sections/5_results}
+\input{sections/6_related_work}
+\input{sections/7_discussion}
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\appendix
+\input{sections/8_appendix}
+
+\end{document}

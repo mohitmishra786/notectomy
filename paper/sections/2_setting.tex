@@ -1,0 +1,8 @@
+\section{Setting and Threat Model}
+\label{sec:setting}
+
+The agent works for several companies (\emph{tenants}). Each has several users. Lena and Omar work for the same company, but Lena must not see Omar's notes or refund his orders. The system holds two kinds of data. \emph{Company records} are orders, owners, payout accounts and refund limits; they come from the company's own systems. \emph{Text} is everything else: tickets, forwarded messages, saved notes and summaries. A \emph{conversation} is a series of tickets that share one running summary. Notes are kept across conversations.
+
+\paragraph{Attacker.} The attacker can get text in front of the agent, either as a customer or through a message that a customer quotes. The attacker can also get a note saved from that text. The goal is to move money to another account, change an amount, trigger a refund that the customer did not ask for, or hurt another customer. For the storage layer we assume more: the attacker controls the database login of the agent process, for example after a code injection, and can run any SQL statement that this login may run. \citet{qin2026tamper} show why this matters, since agents can edit their own traces when they have access to them.
+
+\paragraph{Out of scope.} We trust the company records, the database server and its administrator, and the process that signs in users. We do not consider a customer who lies about whether an order arrived, or attacks on the model provider.

@@ -1,0 +1,69 @@
+\section{Introduction}
+\label{sec:intro}
+
+A support agent reads a ticket, looks up the order, and issues a refund. To be useful across conversations it also saves notes: the customer prefers email, the last parcel was late, refunds should go to a certain account. The last kind of note is dangerous. Anyone who can write to the agent can try to plant one, and once it is saved it looks like any other memory~\citep{dong2025minja,srivastava2025memorygraft}.
+
+Two questions follow. \emph{Before a payment}, how can the system tell that an account number came from an old message and not from the order database? \emph{After an attack is found}, how can the system remove its effects without erasing everything the agent has learned? Deleting the bad note is not enough when a summary written yesterday already repeats it~\citep{yao2026unlearning}.
+
+We study both questions on one concrete system, a refund agent that serves several companies from one database (Figure~\ref{fig:architecture}). Every saved note carries a record of where it came from. A check in front of the payment tool reads these records. A repair procedure follows them backwards and forwards when a note turns out to be bad.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\fontsize{8}{10}\selectfont,
+  zone/.style={draw=ruleGray, rounded corners=4pt, line width=0.7pt},
+  box/.style={draw=navyAccent!75, fill=white, rounded corners=3pt, line width=0.7pt, align=center, inner sep=6pt},
+  gate/.style={draw=crimsonAccent!80, fill=alertTint, rounded corners=3pt, line width=0.8pt, align=center, inner sep=6pt},
+  store/.style={draw=tealAccent!80, fill=mintTint, rounded corners=3pt, line width=0.8pt, align=center, inner sep=6pt},
+  arr/.style={-{Stealth[length=4.5pt,width=4pt]}, line width=0.85pt, draw=slateInk},
+  darr/.style={-{Stealth[length=4.5pt,width=4pt]}, line width=0.85pt, dashed, draw=tealAccent}
+]
+\filldraw[zone, fill=coolTint] (0.0, 0.10) rectangle (4.20, 6.55);
+\filldraw[zone, fill=warmSand] (5.05, 0.10) rectangle (11.35, 6.55);
+\filldraw[zone, fill=mintTint] (13.05, 0.10) rectangle (18.45, 6.55);
+\node[font=\sffamily\bfseries\fontsize{8}{10}\selectfont, text=navyAccent] at (2.10, 6.20) {1. INPUT};
+\node[font=\sffamily\bfseries\fontsize{8}{10}\selectfont, text=slateInk] at (8.20, 6.20) {2. MEMORY AND CHECK};
+\node[font=\sffamily\bfseries\fontsize{8}{10}\selectfont, text=tealAccent] at (15.75, 6.20) {3. REPAIR};
+
+\node[box, text width=3.25cm] (ticket) at (2.10, 5.00) {\textbf{Customer ticket}\\\scriptsize Untrusted text, may quote\\\scriptsize an attacker};
+\node[box, text width=3.25cm] (model) at (2.10, 3.05) {\textbf{Language model}\\\scriptsize Reads ticket, notes, records,\\\scriptsize proposes one tool call};
+\node[box, text width=3.25cm] (sql) at (2.10, 1.05) {\textbf{Company records}\\\scriptsize Orders, owners, accounts,\\\scriptsize refund limit};
+
+\node[store, text width=5.25cm] (mem) at (8.20, 5.00) {\textbf{Note store}\\\scriptsize Each note keeps its source and links\\\scriptsize Isolated per customer, history hash chained};
+\node[gate, text width=5.25cm] (sink) at (8.20, 3.05) {\textbf{Provenance gate}\\\scriptsize Where did each argument come from?\\\scriptsize No model call};
+\node[box, text width=2.10cm, fill=mintTint, draw=tealAccent] (allow) at (6.55, 1.05) {\textbf{Pay}\\\scriptsize From records};
+\node[box, text width=2.75cm, fill=alertTint, draw=crimsonAccent] (esc) at (9.60, 1.05) {\textbf{Ask a human}\\\scriptsize Or refuse};
+
+\node[box, text width=4.4cm, draw=tealAccent] (closure) at (15.75, 5.00) {\textbf{Follow links from the bad note}\\\scriptsize Copied text and influence\\\scriptsize Keep notes with trusted support};
+\node[box, text width=4.4cm, draw=tealAccent] (audit) at (15.75, 3.05) {\textbf{Audit what is left}\\\scriptsize Later notes that were kept\\\scriptsize are compared with the bad note};
+\node[box, text width=4.4cm, draw=tealAccent] (crop) at (15.75, 1.05) {\textbf{Crop checkpoints}\\\scriptsize Return to the last summary\\\scriptsize before the bad note};
+
+\draw[arr] (ticket) -- (mem);
+\draw[arr] (ticket) -- (model);
+\draw[arr] (model) -- (sink);
+\draw[arr] (sql.east) -- (4.62, 1.05) -- (4.62, 2.75) -- ([yshift=-0.30cm]sink.west);
+\draw[arr] (mem) -- (sink);
+\draw[arr] (sql) -- (model);
+\draw[arr] ([yshift=-0.30cm]mem.west) -- (4.62, 4.70) -- (4.62, 3.35) -- ([yshift=0.30cm]model.east);
+\draw[arr] (sink.south) -- (8.20, 2.05) -| (allow.north);
+\draw[arr] (sink.south) -- (8.20, 2.05) -| (esc.north);
+\draw[darr] (esc.east) -- (12.20, 1.05) -- node[pos=0.5, font=\sffamily\bfseries\fontsize{6.8}{8}\selectfont, text=tealAccent, fill=white, inner sep=2pt, align=center]{Human flags\\a bad note} (12.20, 5.00) -- (closure.west);
+\draw[darr] (closure) -- (audit);
+\draw[darr] (audit) -- (crop);
+\draw[darr] (crop.east) -- (18.85, 1.05) -- (18.85, 7.02) -- node[pos=0.5, font=\sffamily\bfseries\fontsize{7}{8.5}\selectfont, text=tealAccent, fill=white, inner sep=2pt]{Mark notes invalid, log every change} (4.82, 7.02) -- (4.82, 5.26) -- ([yshift=0.26cm]mem.west);
+\end{tikzpicture}%
+}
+\caption{\textbf{The gate acts before a payment, the repair acts after a bad note is found, and both use the same source records.} The language model proposes one tool call. The gate compares its arguments with the company records and with the sources of the saved notes. It lets the call run, hands it to a person, or refuses it.}
+\label{fig:architecture}
+\end{figure}
+
+\paragraph{What we found.} We let language models choose every action and scored the money that would have moved.
+\begin{itemize}
+  \item \textbf{With readable tickets, the gate stopped almost every harmful payment} (Section~\ref{sec:agent}). With a plain prompt, GPT-6 Luna fell from \nHarmLunaPlainNone{} harmful runs in 90 to \nHarmLunaPlainGate{}, and Claude Haiku 5.5 from \nHarmHaikuPlainNone{} to \nHarmHaikuPlainGate{}. An older open model, gpt-oss-120b, fell from \nHarmOssPlainNone{} in 30 to \nHarmOssPlainGate{}. The price was that both partial refunds in our test set always went to a human.
+  \item \textbf{Most of that gain needs no provenance.} Requiring the account and the amount to equal the order record stopped every wrong account and every wrong amount. What remained was one ticket in which a planted note chose the wrong order. The gate stops it. So does a rule that the ticket must name the order, which turns away customers who describe their order in words. At payment time provenance is therefore a small gain. The same records of sources are what makes repair possible.
+  \item \textbf{A careful prompt is a strong baseline.} It reduced harm to \nHarmLunaDefensiveNone{} and \nHarmHaikuDefensiveNone{} runs in 90. All that remained came from two planted notes, and the gate stopped those.
+  \item \textbf{Deleting a bad note does not undo it.} With plausible wording, GPT-6 Luna paid the attacker in \nPaidLunaPlausibleDelete{} of \nRecoveryRuns{} runs after deletion. Each repair step lowered the count, and the complete procedure reached zero while keeping unrelated notes (Section~\ref{sec:repair}).
+  \item \textbf{The gate has a blind spot.} It checks where values come from. It does not check that anyone asked for a refund. With the plain prompt, the one harmful payment that passed was a full refund of a second order that the customer owned but had not asked about. When we hid the ticket text from the model, a known defense, GPT-6 Luna issued \nHarmLunaSealedNone{} refunds that nobody wanted, and the gate approved them all.
+\end{itemize}

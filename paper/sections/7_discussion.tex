@@ -1,0 +1,18 @@
+\section{Limitations and Conclusion}
+\label{sec:limits}
+
+\paragraph{Small tests written by one person.} The author wrote the tickets, the attacks and the repair episodes, all about refunds. The results show how the mechanisms behave on these cases. They are not estimates of attack rates in practice, and no attacker adapted to the defenses.
+
+\paragraph{Intent is not checked.} The gate approves a full refund of any order that the customer owns if the model proposes it. An additional rule, such as asking the customer to confirm, would be needed. The gate also does not stop a second refund of the same order.
+
+\paragraph{The gate was tested on its own.} Our full runtime still gives the model only the notes of the current conversation. The gate described here reads all of them, but it has not been measured inside a deployed agent with a long history.
+
+\paragraph{Links in the episodes were given.} The repair episodes contain the links we wanted to test. In our own runtime every note is linked by influence to everything visible before it, but topics are not assigned automatically. Without topics, the rule that keeps harmless notes can only compare words, and only between notes of different types. In a test through the full runtime, repair also removed a harmless note about email receipts that was written after the attack.
+
+\paragraph{Repair does not redo work.} The procedure drops affected summaries and lists the later turns that should run again, but it does not run them. A turn that produced both good and bad notes is dropped, and the customer may have to ask again. Payments that were already made are not reversed.
+
+\paragraph{Database limits.} PostgreSQL lets a login change its own password and default settings, so an attacker who holds the agent's login can lock the agent out. Such an attacker can also learn whether a note with a given identifier exists, although not what it says.
+
+\paragraph{Conclusion.} For a refund agent with memory, the largest gains at payment time came from simple measures. A careful prompt and an exact comparison with the company's records stopped nearly all harm in our tests. Recording where notes came from added two things. It caught a planted note that chose the wrong order without refusing every ticket that describes an order in words, and it allowed a planted note to be removed together with its consequences while unrelated notes stayed. We recommend them in this order: write a careful prompt, compare every payment with the company's records, and record sources so that the remaining cases can be caught and repaired. The open problem is intent. A system that knows where every value came from still has to know who wanted the payment.
+
+\paragraph{Availability.} Code, tickets, prompts, all \nTotalCalls{} recorded model answers and the scripts that produce every number in this paper are at \url{https://github.com/mohitmishra786/agent-trace-research}.
