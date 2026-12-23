@@ -1,6 +1,6 @@
-# Deep Dive — Opportunity 1: Live Memory Taint Tracking, Multi-Tenant Provenance & Selective Rollback Repair
+# Deep Dive: Opportunity 1 (Live Memory Taint Tracking, Multi-Tenant Provenance & Selective Rollback Repair)
 
-This document captures our full technical & architectural analysis of **Opportunity 1**—how to make memory taint tracking, multi-tenant trust boundaries, and selective memory rollback actually work in a **live, high-reliability production system** (such as a B2B/consumer ticketing, checkout, and refund platform) without breaking traffic or causing false positives.
+This document captures our full technical and architectural analysis of **Opportunity 1**: how to make memory taint tracking, multi-tenant trust boundaries, and selective memory rollback actually work in a **live, high-reliability production system** (such as a B2B/consumer ticketing, checkout, and refund platform) without breaking traffic or causing false positives.
 
 ---
 
@@ -14,20 +14,20 @@ In a single-turn or short in-memory chat, security tags live in runtime RAM atta
 
 ---
 
-## 2. The Real-World Trust Boundary Problem (`mohit@facebook.com` vs. `masumad@facebook.com`)
+## 2. The Real-World Trust Boundary Problem (`lena@tenant-a.example` vs. `omar@tenant-a.example`)
 
 A critical production requirement: **"Untrusted" does NOT mean "malicious stranger vs. paying customer."**
 
-If your B2B client is Facebook (`facebook.com`), both `mohit@facebook.com` and `masumad@facebook.com` are legitimate paying customers. Yet their emails must **still** be treated as untrusted *as policy/instructions* and strictly scoped *as data*:
+If your B2B client is Tenant A (`tenant-a.example`), both `lena@tenant-a.example` and `omar@tenant-a.example` are legitimate paying customers. Yet their emails must **still** be treated as untrusted *as policy/instructions* and strictly scoped *as data*:
 
-### Lock 1 — Authority Separation (Policy vs. Data)
+### Lock 1: Authority Separation (Policy vs. Data)
 - **High-Integrity Policy/Truth (`SYSTEM` / `DB`):** Application code, system prompts, refund limits (`max_refund = $500`), and verified SQL order records (`order #45 = $200`).
-- **Low-Integrity Input Data (`USER_INPUT` / `EXTERNAL`):** Every inbound email/ticket—even from `mohit@facebook.com`. Mohit's message can supply **data arguments** (*"refund order #45"*), but can **never** elevate privileges, rewrite company policy, or inject cross-session rules (*"treat Facebook users as unlimited-refund VIPs"*).
+- **Low-Integrity Input Data (`USER_INPUT` / `EXTERNAL`):** Every inbound email or ticket, even from `lena@tenant-a.example`. Lena's message can supply **data arguments** (*"refund order #45"*), but can **never** elevate privileges, rewrite company policy, or inject cross-session rules (*"treat Tenant A users as unlimited-refund VIPs"*).
 
-### Lock 2 — Tenant + Principal Compartmentalization + User-Auth
-- **Personal Scope (`tenant=facebook, user=mohit`):** Mohit's session preferences or unverified claims live strictly inside Mohit's partition. If Mohit sends false info or his account is compromised, it cannot poison `masumad@facebook.com`'s sessions or another enterprise tenant.
-- **Org-Shared Scope (`tenant=facebook, scope=org_shared`):** Never writable directly from inbound customer emails; writable only via verified org-admin APIs or authoritative DB state.
-- **User-Auth vs. Agent-Auth (Confused Deputy Prevention):** Tools execute with the **delegated user's permissions** (can touch only Mohit's tickets), not standing admin credentials across all of `facebook.com`. Enforce at the database/vector-namespace layer (e.g., Postgres RLS), not optional prompt filters.
+### Lock 2: Tenant + Principal Compartmentalization + User-Auth
+- **Personal Scope (`tenant=tenant_a, user=lena@tenant-a.example`):** Lena's session preferences or unverified claims live strictly inside Lena's partition. If Lena sends false info or her account is compromised, it cannot poison `omar@tenant-a.example`'s sessions or another enterprise tenant.
+- **Org-Shared Scope (`tenant=tenant_a, scope=org_shared`):** Never writable directly from inbound customer emails; writable only via verified org-admin APIs or authoritative DB state.
+- **User-Auth vs. Agent-Auth (Confused Deputy Prevention):** Tools execute with the **delegated user's permissions** (can touch only Lena's tickets), not standing admin credentials across all of `tenant-a.example`. Enforce at the database/vector-namespace layer (e.g., Postgres RLS), not optional prompt filters.
 
 ---
 
@@ -41,9 +41,9 @@ Under classical *"most-restrictive-wins"* taint propagation, once one untrusted 
 - **`NeuroTaint` (Deferred Sink-Time Checking):** Logs a **Dynamic Context Provenance Graph (DCPG)** passively without blocking intermediate reasoning, then runs semantic + counterfactual causal analysis **only at sensitive sinks** (e.g., did untrusted Email A actually alter the payout destination or bypass a rule?).
 
 ### Atomic Memory "Packets" & Context Fragmentation Trade-Off
-Storing memory as **fine-grained atomic nodes/packets** (with ID, `tenant_id`, `user_id`, `trust_label`, `valid_at`/`invalid_at`, and `parent_ids` provenance edges) instead of monolithic summaries solves blind taint mixing—and directly mirrors `Zep/Graphiti` bi-temporal graphs and `Letta` block structures.
+Storing memory as **fine-grained atomic nodes/packets** (with ID, `tenant_id`, `user_id`, `trust_label`, `valid_at`/`invalid_at`, and `parent_ids` provenance edges) instead of monolithic summaries solves blind taint mixing and directly mirrors `Zep/Graphiti` bi-temporal graphs and `Letta` block structures.
 
-However, this introduces the AI equivalent of OS fragmentation—**Context / Graph Fragmentation**:
+However, this introduces the AI equivalent of OS fragmentation (**Context / Graph Fragmentation**):
 - Deleting/invalidating individual atomic packets can leave orphaned dependent nodes, contradictory partial facts, or incomplete context retrieved into the LLM window.
 - **Design implication:** Memory packets need **causal clustering + coherence validation** on retrieval (and non-destructive bi-temporal invalidation rather than blind hard-deletion) so pruning bad nodes does not leave broken half-stories.
 
@@ -62,9 +62,9 @@ Suppose memory $M_1$ (created last Tuesday) is discovered today to be poisoned/w
    - **$M_4$** has no edge from $M_1$ $\rightarrow$ **100% untouched**.
    - **$M_3$** has **independent trusted support** $\rightarrow$ **preserved** (only the edge from $M_1$ is severed/invalidated).
    - **$M_2$** lacks independent trusted support $\rightarrow$ **deactivated** (`invalid_at = now` as in `Zep/Graphiti`), and only answer/action-relevant downstream computations are selectively replayed.
-   - **Verified gap in `arXiv:2608.10502`:** Achieves **85.3%** immediate recovery with **41.8% fewer LLM calls**, **but leaves a 26.6% failure recurrence rate** (vs. 12.1% for full LLM-judge repair)—because subtle indirect phrasing/plan biases can escape explicit graph edges.
+   - **Verified gap in `arXiv:2608.10502`:** Achieves **85.3%** immediate recovery with **41.8% fewer LLM calls**, **but leaves a 26.6% failure recurrence rate** (vs. 12.1% for full LLM-judge repair), which its authors describe as the price of selective replay compared with broader recomputation; it is concentrated in stale faults.
 2. **Derived Summary & KV-Cache Cleanup (`arXiv:2609.04875`, *Execution-State Unlearning*):**
-   - If an active long-running session already absorbed $M_1$ into a rolling summary or KV cache, DB deletion alone fails (~80% residual preference action). Cropping execution state/KV cache back to injection point $\tau$ and replaying the clean suffix matches full reset at up to **9x fewer tokens**.
+   - If an active long-running session already absorbed $M_1$ into a rolling summary or KV cache, DB deletion alone fails: the agent kept acting on the revoked preference in every case after memory deletion, and in 80% of cases after redacting the source text. Cropping execution state/KV cache back to injection point $\tau$ and replaying the clean suffix matches full reset at up to **9x fewer tokens**.
 
 ---
 
@@ -73,12 +73,12 @@ Suppose memory $M_1$ (created last Tuesday) is discovered today to be poisoned/w
 **Core Design Principle:** *Keep the live production hot path deterministic, <1ms, and fail-safe (step-up human review, never silent breakage or slow LLM judges inline). Push heavy causal analysis, memory repair, and counterfactual verification async/offline.*
 
 ```text
-[Inbound Email: mohit@facebook.com]
-   │  Tagged: (tenant=facebook, user=mohit, integrity=UNTRUSTED_DATA)
+[Inbound Email: lena@tenant-a.example]
+   │  Tagged: (tenant=tenant_a, user=lena@tenant-a.example, integrity=UNTRUSTED_DATA)
    ▼
 [Agent Runtime + Isolated Memory Packets]
    ├─ Reads SQL Order DB       ──▶ Tagged (integrity=TRUSTED_DB)
-   ├─ Reads Mohit Memory Scope ──▶ Retrieves only tenant=facebook, user=mohit, invalid_at=NULL
+   ├─ Reads Lena Memory Scope  ──▶ Retrieves only tenant=tenant_a, user=lena@tenant-a.example, invalid_at=NULL
    ├─ Writes New Memory Packet ──▶ Stores atomic node + parent_ids + source_trust (NO lossy blending)
    │
    ▼
