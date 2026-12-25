@@ -4,7 +4,7 @@ Provenance checks and selective rollback for poisoned agent memory. The name mea
 
 This repository also documents the verified **late-2026 state of AI agent tracing, observability, memory provenance, and post-execution recovery** alongside concrete open research opportunities and working prototypes.
 
-> **Primary Active Track:** **Opportunity 1: Live Memory Taint Tracking, Multi-Tenant Provenance, and Selective Rollback Repair** (see [docs/03-deep-dive-memory-taint-and-rollback.md](docs/03-deep-dive-memory-taint-and-rollback.md) and **Issue #1**).
+> **Primary Active Track:** **Opportunity 1: Live Memory Taint Tracking, Multi-Tenant Provenance, and Selective Rollback Repair** (see [docs/03-deep-dive-memory-taint-and-rollback.md](docs/03-deep-dive-memory-taint-and-rollback.md)).
 
 ## Big Picture (Plain English)
 
@@ -23,15 +23,6 @@ Most of these systems work offline, after the damage is done. The prototype here
 | [docs/03-deep-dive-memory-taint-and-rollback.md](docs/03-deep-dive-memory-taint-and-rollback.md) | Deep dive into **Opportunity 1**: `CaMeL`, `FIDES` (`HIDE`/`EXPAND`), `Progent`, `NeuroTaint`, `MINJA`/`MemoryGraft`, `Mem0`/`Letta`/`Zep/Graphiti`, `arXiv:2609.04875`, `arXiv:2608.10502`, `DREAM`, B2B multi-tenant trust, and live ticketing/refund architecture. |
 | [docs/04-arxiv-2609.30266-assessment.md](docs/04-arxiv-2609.30266-assessment.md) | Relevance and format assessment of `arXiv:2609.30266` and resulting Lock 3 tamper-evidence requirements. |
 | [paper/main.pdf](paper/main.pdf) | The paper: *Notectomy: Provenance Checks and Selective Rollback for Poisoned Agent Memory*. |
-
-## Tracked Research Opportunities (GitHub Issues)
-
-* **Issue #1 (Primary):** Live Memory Taint Tracking, Multi-Tenant Provenance & Selective Rollback Repair
-* **Issue #2:** Hybrid Causal-Graph + Deterministic Sandbox Replay for Root-Cause Attribution
-* **Issue #3:** End-to-End Provenance Benchmarks & Tamper-Evident Attested Agent Traces
-* **Issue #4:** Zero-LLM-Overhead Semantic Profiling & Safe Production Trace-to-Workflow Compilation
-* **Issue #5:** Cross-Company Federated Tracing: Decoupling Sampling from Signed A2A/MCP Seam Receipts
-* **Issue #6:** Traces as Active RL & Execution State (`C3` Credit Assignment & Cross-Pathway Unlearning)
 
 ## Opportunity 1 Prototype, Paper, and Evaluation
 
